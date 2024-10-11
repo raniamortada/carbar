@@ -1,6 +1,5 @@
-
-import 'package:carbar/shared/loce/cach_helper.dart';
-import 'package:carbar/shared/loce/language_cechhelper.dart';
+import 'package:carbar/shared/local/cach_helper.dart';
+import 'package:carbar/shared/local/language_cechhelper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:bloc/bloc.dart';
