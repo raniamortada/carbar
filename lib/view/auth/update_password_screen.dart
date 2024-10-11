@@ -1,5 +1,5 @@
 
-import 'package:carbar/shared/loce/cach_helper.dart';
+import 'package:carbar/shared/local/cach_helper.dart';
 import 'package:carbar/utills/colors.dart';
 import 'package:carbar/utills/components.dart';
 import 'package:carbar/view/auth/login_screen.dart';

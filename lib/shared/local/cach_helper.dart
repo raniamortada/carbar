@@ -34,8 +34,8 @@ class CacheHelper{
   static getBoolNULL(key){
     return sharedPreferences.getBool(key);
   }
-  static Future<bool> setString ({@required key, @required value})async{
-    return await sharedPreferences.setString(key, value);
+ static Future<bool> setString ({@required key, @required value})async{
+   return await sharedPreferences.setString(key, value);
   }
   static getString (key){
     return sharedPreferences.getString(key) ?? "";
@@ -94,5 +94,6 @@ class CustomerHelper {
 
 
 }
+
 
 
