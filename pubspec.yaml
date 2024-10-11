@@ -20,6 +20,9 @@ version: 1.0.0+1
 
 environment:
   sdk: ^3.5.0
+# sdk: '>=3.3.0 <4.0.0'
+# sdk: ^3.5.0
+
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -28,14 +31,38 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
+  internet_connection_checker:
+  dotted_border: ^2.1.0
+  image_picker: ^1.1.2
+  fluttertoast: ^8.2.8
+  country_picker: ^2.0.26
+  csc_picker: ^0.2.7
+  shared_preferences: ^2.3.2
+  flutter_localization:
+  flutter_bloc: ^8.1.6
+  dio: ^5.7.0
+  equatable: ^2.0.5
+  responsive_framework: ^0.2.0
+  skeletonizer: ^1.4.2
+  pin_code_fields:
+  cached_network_image:
+  flutter_svg:
+  pretty_dio_logger:
   flutter:
     sdk: flutter
-
-
+  flutter_localizations:
+    sdk: flutter
+  intl: any
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
-
+  smooth_page_indicator: ^1.2.0+3
+  easy_localization: ^3.0.7
+  flutter_launcher_icons: ^0.13.1
+  google_fonts: ^6.2.1
+  http: ^1.2.2
+  bloc: ^8.1.4
+  file_picker:
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -51,7 +78,10 @@ dev_dependencies:
 # following page: https://dart.dev/tools/pub/pubspec
 
 # The following section is specific to Flutter packages.
+
+# The following section is specific to Flutter packages.
 flutter:
+  generate: true
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
@@ -69,6 +99,16 @@ flutter:
   # For details regarding adding assets from package dependencies, see
   # https://flutter.dev/to/asset-from-package
 
+  assets:
+    - assets/icon/
+    - assets/image/
+    - assets/SVG/images/
+
+
+  # An image asset can refer to one or more resolution-specific "variants", see
+  # https://flutter.dev/to/resolution-aware-images
+  # For details regarding adding assets from package dependencies, see
+  # https://flutter.dev/to/asset-from-package
   # To add custom fonts to your application, add a fonts section here,
   # in this "flutter" section. Each entry in this list should have a
   # "family" key with the font family name, and a "fonts" key with a
@@ -88,3 +128,19 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+  fonts:
+    - family: Switzer
+      fonts:
+        - asset: assets/fonts/Switzer-Black.otf
+        - asset: assets/fonts/Switzer-Extrabold.otf
+        - asset: assets/fonts/Switzer-Bold.otf
+        - asset: assets/fonts/Switzer-Semibold.otf
+        - asset: assets/fonts/Switzer-Medium.otf
+        - asset: assets/fonts/Switzer-Regular.otf
+        - asset: assets/fonts/Switzer-Light.otf
+        - asset: assets/fonts/Switzer-Extralight.otf
+        - asset: assets/fonts/Switzer-Thin.otf
+  # For details regarding fonts from package dependencies,
+  # see https://flutter.dev/to/font-from-package
+flutter_intl:
+  enabled: false

@@ -21,6 +21,10 @@ migration:
     - platform: ios
       create_revision: 80c2e84975bbd28ecf5f8d4bd4ca5a2490bfc819
       base_revision: 80c2e84975bbd28ecf5f8d4bd4ca5a2490bfc819
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 62f8e66 (first)
     - platform: linux
       create_revision: 80c2e84975bbd28ecf5f8d4bd4ca5a2490bfc819
       base_revision: 80c2e84975bbd28ecf5f8d4bd4ca5a2490bfc819
@@ -33,6 +37,14 @@ migration:
     - platform: windows
       create_revision: 80c2e84975bbd28ecf5f8d4bd4ca5a2490bfc819
       base_revision: 80c2e84975bbd28ecf5f8d4bd4ca5a2490bfc819
+<<<<<<< HEAD
+=======
+=======
+    - platform: web
+      create_revision: 80c2e84975bbd28ecf5f8d4bd4ca5a2490bfc819
+      base_revision: 80c2e84975bbd28ecf5f8d4bd4ca5a2490bfc819
+>>>>>>> 8d9c88a (first commit)
+>>>>>>> 62f8e66 (first)
 
   # User provided section
 
