@@ -709,7 +709,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                   width: double.infinity,
                   alignment: Alignment.centerLeft,
                   child: SvgPicture.asset(
-                    'assets/SVG/images/logo.svg',
+                    'assets/SVG/images/barcar logo 6.svg',
                     width: MediaQuery.of(context).size.width / 5,
                     height: MediaQuery.of(context).size.height / 8,
                   ),
