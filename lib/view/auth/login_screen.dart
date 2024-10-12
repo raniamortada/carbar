@@ -41,6 +41,10 @@ class _LoginScreenState extends State<LoginScreen> {
           );
         }
         if (state is LoginSuccessState) {
+          Fluttertoast.showToast(
+            msg: "Login_Successfully",
+            backgroundColor: Colors.green,
+          );
           if(AuthCubit.get(context).loginModel != null){
             CacheHelper.setString(
                 key: 'token', value: AuthCubit.get(context).loginModel!.token)
