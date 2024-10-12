@@ -3,11 +3,15 @@ import 'package:carbar/controller/auth_cubit/cubit.dart';
 import 'package:carbar/controller/auth_cubit/state.dart';
 import 'package:carbar/shared/local/cach_helper.dart';
 import 'package:carbar/utills/colors.dart';
+import 'package:carbar/view/auth/forgot_password_screen.dart';
+import 'package:carbar/view/home/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+
+import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -161,11 +165,11 @@ class _LoginScreenState extends State<LoginScreen> {
                         alignment: Alignment.centerLeft,
                         child: GestureDetector(
                           onTap: () {
-                            // Navigator.push(
-                            //   context,
-                            //   MaterialPageRoute(
-                            //       builder: (context) => ForgotPasswordScreen()),
-                            // );
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => ForgotPasswordScreen()),
+                            );
                           },
                           child: Text(
                             AppLocalizations.of(context)!.forgotPassword,
@@ -180,10 +184,15 @@ class _LoginScreenState extends State<LoginScreen> {
                       ElevatedButton(
                         onPressed: () {
                           if (formKey.currentState?.validate() ?? false) {
-                           AuthCubit.get(context).login(
-                             email: emailController.text,
-                             password: passwordController.text
-                           );
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => HomeScreen()),
+                            );
+                           // AuthCubit.get(context).login(
+                           //   email: emailController.text,
+                           //   password: passwordController.text
+                           // );
                           }
                         },
                         style: ElevatedButton.styleFrom(
@@ -217,8 +226,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           GestureDetector(
                             onTap: () {
-                              // Navigator.of(context).push(MaterialPageRoute(
-                              //     builder: (_) => RegisterScreen()));
+                              Navigator.of(context).push(MaterialPageRoute(
+                                  builder: (_) => RegisterScreen()));
                             },
                             child: Text(
                               AppLocalizations.of(context)!.signUp,
