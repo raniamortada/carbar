@@ -1,10 +1,14 @@
 import 'package:carbar/utills/colors.dart';
 import 'package:carbar/utills/components.dart';
+import 'package:carbar/view/definition_of_expenses/definition_of_expenses_screen.dart';
+import 'package:carbar/view/number_of_cars/number_of_cars_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+
+import '../garage_settings/garage_settings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -96,26 +100,26 @@ class _HomeScreenState extends State<HomeScreen> {
                         image: "assets/SVG/images/search.svg",
                         text: AppLocalizations.of(context)!.search,
                         onTap: () {
-                          // Navigator.of(context).push(MaterialPageRoute(
-                          //     builder: (_) => SearchScreen()));
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (_) => GarageSettingsScreen()));
                         },
                       ),
                       BuildAdministrativeList(
                         image: "assets/SVG/images/user-add.svg",
                         text: AppLocalizations.of(context)!.newclient,
                         onTap: () {
-                          // Navigator.of(context).push(MaterialPageRoute(
-                          //     builder: (_) =>
-                          //         SearchScreen(direction: 'اضافة موكل')));
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (_) =>
+                                  DefinitionOfExpensesScreen()));
                         },
                       ),
                       BuildAdministrativeList(
                         image: "assets/SVG/images/new_case.svg",
                         text: AppLocalizations.of(context)!.newCase,
                         onTap: () {
-                          // Navigator.of(context).push(MaterialPageRoute(
-                          //     builder: (_) =>
-                          //         SearchScreen(direction: 'اضافة قضيه')));
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (_) =>
+                                  NumberOfCarsScreen()));
                         },
                       ),
                       BuildAdministrativeList(
