@@ -2,6 +2,7 @@ import 'package:carbar/utills/colors.dart';
 import 'package:carbar/utills/components.dart';
 import 'package:carbar/view/definition_of_expenses/definition_of_expenses_screen.dart';
 import 'package:carbar/view/number_of_cars/number_of_cars_screen.dart';
+import 'package:carbar/view/orderDetails/order_details_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -122,9 +123,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         image: "assets/SVG/images/sessions.svg",
                         text: AppLocalizations.of(context)!.sessions,
                         onTap: () {
-                          // Navigator.of(context).push(MaterialPageRoute(
-                          //     builder: (_) =>
-                          //         SearchScreen(direction: 'اضافة جلسه')));
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (_) =>
+                                  OrderDetailsScreen()));
                         },
                       ),
                       BuildAdministrativeList(
