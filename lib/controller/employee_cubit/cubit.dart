@@ -32,6 +32,7 @@ class EmployeeCubit extends Cubit<EmployeeState>{
       "parking_owner_id":parking_owner_id,
       "job_number":job_number,
       "full_name":full_name,
+      "email" : email,
       "national_number":national_number,
       "phone":phone,
       "password":password,

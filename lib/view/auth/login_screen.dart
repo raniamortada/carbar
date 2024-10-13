@@ -3,6 +3,7 @@ import 'package:carbar/controller/auth_cubit/cubit.dart';
 import 'package:carbar/controller/auth_cubit/state.dart';
 import 'package:carbar/shared/local/cach_helper.dart';
 import 'package:carbar/utills/colors.dart';
+import 'package:carbar/utills/components.dart';
 import 'package:carbar/view/auth/forgot_password_screen.dart';
 import 'package:carbar/view/home/home_screen.dart';
 import 'package:flutter/material.dart';
@@ -38,7 +39,7 @@ class _LoginScreenState extends State<LoginScreen> {
     return BlocProvider(create: (context)=> AuthCubit(),
     child: BlocConsumer<AuthCubit, AuthState>(
       listener: (context, state){
-        if(AuthCubit.get(context).loginModel!.message != "login client successfully"){
+        if(AuthCubit.get(context).loginModel!.message != "login client successfully" ||AuthCubit.get(context).loginModel!.message != "Admin Log In Successfully" ){
           Fluttertoast.showToast(
             msg: "${AuthCubit.get(context).loginModel!.message}",
             backgroundColor: Colors.red.shade400,
@@ -55,8 +56,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 .then((v) {
               ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text(AppLocalizations.of(context)!.loginSuccessfully)));
-              // Navigator.of(context).pushReplacement(
-              //     MaterialPageRoute(builder: (_) => const HomeScreen()));
+             finishNavigate(
+               context: context,
+               screen: const HomeScreen()
+             );
             });
           }
         }
@@ -183,16 +186,11 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       ElevatedButton(
                         onPressed: () {
-                          if (formKey.currentState?.validate() ?? false) {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => HomeScreen()),
-                            );
-                           // AuthCubit.get(context).login(
-                           //   email: emailController.text,
-                           //   password: passwordController.text
-                           // );
+                          if (formKey.currentState!.validate()) {
+                           AuthCubit.get(context).login(
+                             email: emailController.text,
+                             password: passwordController.text
+                           );
                           }
                         },
                         style: ElevatedButton.styleFrom(
