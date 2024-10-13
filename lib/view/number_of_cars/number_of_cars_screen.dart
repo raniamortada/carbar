@@ -5,59 +5,49 @@ import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../utills/components.dart';
 
+class NumberOfCarsScreen extends StatefulWidget {
+  @override
+  State<NumberOfCarsScreen> createState() => _NumberOfCarsScreenState();
+}
 
-class NumberOfCarsScreen extends StatelessWidget {
+class _NumberOfCarsScreenState extends State<NumberOfCarsScreen> {
+  final textController = TextEditingController();
+  final garageShapeController = TextEditingController();
+  final numberOfCarsController = TextEditingController();
+  final parkingWidthController = TextEditingController();
+  final parkingLengthController = TextEditingController();
+
+  @override
+  void dispose() {
+    garageShapeController.dispose();
+    numberOfCarsController.dispose();
+    parkingWidthController.dispose();
+    parkingLengthController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('عدد السيارات'),
-        centerTitle: true,
-        leading: IconButton(
-          icon: Icon(Icons.close),
-          onPressed: () {
-            // Add your close action
-          },
-        ),
-      ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            TextField(
-              decoration: InputDecoration(
-                labelText: 'تحديد شكل الكراج',
-                border: OutlineInputBorder(),
-              ),
-            ),
+            buildHeader(title: "عدد السيارات"),
+            buildTextField("تحديد شكل الكراج", garageShapeController),
             SizedBox(height: 10),
-            TextField(
-              decoration: InputDecoration(
-                labelText: 'عدد السيارات داخل الكراج',
-                border: OutlineInputBorder(),
-              ),
-            ),
+            buildTextField("عدد السيارات داخل الكراج", numberOfCarsController),
             SizedBox(height: 10),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Expanded(
-                  child: TextField(
-                    decoration: InputDecoration(
-                      labelText: 'عرض المصّف الواحد',
-                      border: OutlineInputBorder(),
-                    ),
-                  ),
+                  child: buildTextField("عرض المصّف الواحد", parkingWidthController),
                 ),
                 SizedBox(width: 10),
                 Expanded(
-                  child: TextField(
-                    decoration: InputDecoration(
-                      labelText: 'طول المصّف الواحد',
-                      border: OutlineInputBorder(),
-                    ),
-                  ),
+                  child: buildTextField("طول المصّف الواحد", parkingLengthController),
                 ),
               ],
             ),
@@ -66,76 +56,23 @@ class NumberOfCarsScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Expanded(
-                  child: TextField(
-                    decoration: InputDecoration(
-                      labelText: 'عرض المصّف الواحد',
-                      border: OutlineInputBorder(),
-                    ),
-                  ),
+                  child: buildTextField("عرض المصّف الواحد (ثاني)", parkingWidthController),
                 ),
                 SizedBox(width: 10),
                 Expanded(
-                  child: TextField(
-                    decoration: InputDecoration(
-                      labelText: 'طول المصّف الواحد',
-                      border: OutlineInputBorder(),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-
-            SizedBox(height: 10),
-            TextField(
-              decoration: InputDecoration(
-                labelText: 'عرض الكراج',
-                border: OutlineInputBorder(),
-              ),
-            ),
-            SizedBox(height: 20),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'إضافة مرفقات',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                ),
-                IconButton(
-                  icon: Icon(Icons.add_circle, color: Colors.green),
-                  onPressed: () {
-                    // Action for adding attachments
-                  },
+                  child: buildTextField("طول المصّف الواحد (ثاني)", parkingLengthController),
                 ),
               ],
             ),
             SizedBox(height: 10),
+            ButtonId(onPressed: (){}, title: "إضافة مرفقات"),
+            SizedBox(height: 10),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Container(
-                  width: 80,
-                  height: 80,
-                  decoration: BoxDecoration(
-                    border: Border.all(),
-                  ),
-                  child: Icon(Icons.image),
-                ),
-                Container(
-                  width: 80,
-                  height: 80,
-                  decoration: BoxDecoration(
-                    border: Border.all(),
-                  ),
-                  child: Icon(Icons.image),
-                ),
-                Container(
-                  width: 80,
-                  height: 80,
-                  decoration: BoxDecoration(
-                    border: Border.all(),
-                  ),
-                  child: Icon(Icons.image),
-                ),
+                _buildImageContainer(),
+                _buildImageContainer(),
+                _buildImageContainer(),
               ],
             ),
             SizedBox(height: 20),
@@ -173,6 +110,17 @@ class NumberOfCarsScreen extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildImageContainer() {
+    return Container(
+      width: 80,
+      height: 80,
+      decoration: BoxDecoration(
+        border: Border.all(),
+      ),
+      child: Icon(Icons.image),
     );
   }
 }

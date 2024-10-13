@@ -11,6 +11,8 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import 'shared/local/cach_helper.dart';
 import 'shared/remote/dio.dart';
+import 'view/company/company_screen.dart';
+import 'view/number_of_cars/number_of_cars_screen.dart';
 
 
 void main() async {
@@ -62,7 +64,7 @@ class MyApp extends StatelessWidget {
               supportedLocales: AppLocalizations.supportedLocales,
               locale: state.locale,
               debugShowCheckedModeBanner: false,
-              home:SplashScreen()
+              home:CompanyScreen()
               //(CacheHelper.getString('token')!= '') ? const HomeScreen() : const LoginScreen(),
             );
           }
