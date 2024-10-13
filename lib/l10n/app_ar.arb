@@ -453,5 +453,13 @@
   "amountOfMoney" : "مبلغ وقدره",
   "startHolidayDate" : "بدايه موعد الاجازه",
   "endHolidayDate" : "نهاية موعد الاجازه",
-  "collectionNumber" : "موعد التحصيل"
+  "collectionNumber" : "موعد التحصيل",
+  "vehicleExpenses": "مصاريف المركبات",
+  "chooseExpense": "اختار المصروف",
+  "payeeName": "دفع للسيد",
+  "carNumber": "رقم السيارة",
+  "carType": "نوع السيارة",
+  "driverName": "اسم السائق",
+  "paidAmount": "المبلغ المدفوع",
+  "addClientTypeSuccessfully": "تم إضافة نوع العميل بنجاح"
 }

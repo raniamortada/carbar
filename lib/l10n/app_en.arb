@@ -487,5 +487,13 @@
   "receiptCashNote" : "Note: Account balances calculated when printing:",
   "amountOfMoney" : "Amount Of Money",
   "collectionName": "Collection Name",
-  "linkSentSuccessfully": "linkSent Successfully"
+  "linkSentSuccessfully": "linkSent Successfully",
+  "vehicleExpenses": "Vehicle Expenses",
+  "chooseExpense": "Choose Expense",
+  "payeeName": "Payee Name",
+  "carNumber": "Car Number",
+  "carType": "Car Type",
+  "driverName": "Driver Name",
+  "paidAmount": "Paid Amount",
+  "addClientTypeSuccessfully": "addClientTypeSuccessfully"
 }
