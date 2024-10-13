@@ -35,20 +35,22 @@ class _HomeScreenState extends State<HomeScreen> {
               height: 30,
             ),
             SizedBox(width: 70,),
-            Text("00,00  USD\nHello, Belal",
-              style: TextStyle(fontSize: 10),
-            ),
             SizedBox(width: 10,),
-            CircleAvatar(
-              radius: 20,
-              backgroundImage:
-              AssetImage('assets/image/Ellipse 1.png'),
-
-            ),
           ],
         ),
+        actions:[
+          Text("00,00  USD\nHello, Belal",
+            style: TextStyle(fontSize: 10),
+          ),
+        SizedBox(width: 10,),
+        CircleAvatar(
+          radius: 20,
+          backgroundImage:
+          AssetImage('assets/image/Ellipse 1.png'),
+        ),
+          SizedBox(width: 15,)
+        ]
       ),
-
       drawer: DrawerWidget(),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -74,18 +76,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 Center(child: Text("Desa Cibedug - Kec. Ciawi - Kab. Bogor")),
                 SizedBox(height: 20,),
-                Stack(
-                  children: [
-                    Image.asset(
-                      "assets/image/Mapsicle Map.png",
-                      fit: BoxFit.fill,
-                    ),
-                    //Image.asset("assets/image/Rectangle 371 (1).png")
-                  ],
+                Image.asset(
+                  "assets/image/Mapsicle Map.png",
+                  height: MediaQuery.sizeOf(context).height *0.5,
+                  width: double.infinity,
+                  fit: BoxFit.fill,
                 ),
-
-
-
                 SizedBox(height: 20),
                 Directionality(
                   textDirection: TextDirection.rtl,

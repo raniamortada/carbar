@@ -31,24 +31,29 @@ class GarageSettingsScreen extends StatelessWidget {
             Expanded(
               child: ListView(
                 children: List.generate(4, (index) {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8.0),
-                    child: Column(
-                      children: [
-                        Text(
-                          'نموذج رقم ${index + 1}',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.blue[900],
+                  return GestureDetector(
+                    onTap: (){
+                      
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8.0),
+                      child: Column(
+                        children: [
+                          Text(
+                            'نموذج رقم ${index + 1}',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.blue[900],
+                            ),
                           ),
-                        ),
-                        SizedBox(height: 8),
-                        Image.asset(
-                          'assets/images/garage_model_${index + 1}.jpg', // تأكد من وجود الصور في مجلد assets
-                          fit: BoxFit.cover,
-                        ),
-                      ],
+                          SizedBox(height: 8),
+                          Image.asset(
+                            'assets/image/garage_model_${index + 1}.png', // تأكد من وجود الصور في مجلد assets
+                            fit: BoxFit.cover,
+                          ),
+                        ],
+                      ),
                     ),
                   );
                 }),
