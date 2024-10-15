@@ -6,6 +6,10 @@ class AppConstant{
   static const String addSalaryEndpoint = "/salary/store";
   static const String addGarageEndpoint = "/garage/store";
   static const String addInvoiceEndpoint = "/invoice";
+  static const String addPartnerEndpoint = "/ShareholdersCompanies/";
+  static const String addExpenseTypeEndpoint = "/type-expense/";
+  static const String addExpenseEndpoint = "/expense/";
+  static const String addCustomerAccountEndpoint = "/customer-accounts/";
   static const String addReservationEndpoint = "/reservation/store";
   static const String addEmployeeEndpoint = "/employee";
   static const String addParkingPowerEndpoint = "/parking-owner";
@@ -18,4 +22,8 @@ class AppConstant{
   static const String getEmployeeEndpoint = "/employee/";
   static const String getParkingPowerEndpoint = "/parking-owner/";
   static const String getParkingSettingEndpoint = "/parking-setting/";
+  static const String getPartnerEndpoint = "/ShareholdersCompanies";
+  static const String getExpenseTypeEndpoint = "/type-expense";
+  static const String getExpenseEndpoint = "/expense";
+  static const String getCustomerAccountEndpoint = "/customer-accounts";
 }

@@ -1,6 +1,8 @@
 import 'package:carbar/controller/languag_cubit/loce_cubit.dart';
 import 'package:carbar/controller/languag_cubit/loce_state.dart';
 import 'package:carbar/view/auth/login_screen.dart';
+import 'package:carbar/view/expense/expense_add_screen.dart';
+import 'package:carbar/view/garage_settings/garage_settings_screen.dart';
 import 'package:carbar/view/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -64,7 +66,7 @@ class MyApp extends StatelessWidget {
               supportedLocales: AppLocalizations.supportedLocales,
               locale: state.locale,
               debugShowCheckedModeBanner: false,
-              home:VehicleExpensesScreen()
+              home:AddExpenseScreen()
               //(CacheHelper.getString('token')!= '') ? const HomeScreen() : const LoginScreen(),
             );
           }

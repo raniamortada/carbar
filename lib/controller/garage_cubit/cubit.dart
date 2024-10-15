@@ -20,9 +20,11 @@ class GarageCubit extends Cubit<GarageState>{
     emit(AddGarageLoadingState());
     FormData formData= FormData.fromMap({
       "name" : name,
-      "garage_shape": garage_shape != null
-          ? await Future.wait(garage_shape.map((file) async => await MultipartFile.fromFile(file.path, filename: file.name)).toList()) : null,
-    });
+      "garage_shape": garage_shape != null ? await Future.wait(
+        garage_shape.map((file) async => await MultipartFile.fromFile(file.path, filename: file.name),
+        ).toList(),
+      ) : null,
+   });
      DioHelper.postWithImageData(
       url:  AppConstant.addGarageEndpoint,
       token: CacheHelper.getString('token'),
