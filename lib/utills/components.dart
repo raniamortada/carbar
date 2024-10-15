@@ -285,12 +285,13 @@ Widget buildDropdownButton({value, hint, item, onChange}) {
 }
 Widget buildTextField(String labelText,
     TextEditingController controller,
-    {bool isPassword = false, validator}) {
+    {bool isPassword = false, validator, onChange}) {
   return Padding(
     padding: const EdgeInsets.symmetric(vertical: 8.0),
     child: TextFormField(
       controller: controller,
       validator: validator,
+      onChanged: onChange,
       obscureText: isPassword,
       decoration: InputDecoration(
         labelText: labelText,
@@ -310,7 +311,7 @@ Widget buildTextFieldDate(
       child: Container(
         height: 55,
         width: double.infinity,
-        alignment: Alignment.centerLeft,
+        alignment: Alignment.centerRight,
         padding: EdgeInsets.symmetric(horizontal: 10),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(6),

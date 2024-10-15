@@ -141,10 +141,14 @@
   "investorImage": "Investor Image",
   "definitionOfExpenses": "Definition of expenses",
   "expenseName": "Expense name",
+  "serviceName": "Service name",
   "createNewExpense": "Create a new expense",
   "selectAnEmployee": "Select an employee",
   "addNewItem": "Add new item",
   "itemName": "Item Name",
+  "itemNotes": "Item Notes",
+  "itemPrice": "Item Price",
+  "discount": "Discount",
   "createANewContract": "createNewContract",
   "addAllContractDetails": "Add all contract details",
   "createNewEmployee": "Create a new employee",
@@ -495,5 +499,7 @@
   "carType": "Car Type",
   "driverName": "Driver Name",
   "paidAmount": "Paid Amount",
-  "addClientTypeSuccessfully": "addClientTypeSuccessfully"
+  "customerAccounts" : "Customer Accounts",
+  "addClientTypeSuccessfully": "addClientTypeSuccessfully",
+  "capital" : "Capital"
 }
