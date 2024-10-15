@@ -11,6 +11,7 @@ class GarageCubit extends Cubit<GarageState>{
   GarageCubit() : super(GarageInitialState());
   static GarageCubit get(context) => BlocProvider.of(context);
 
+  var garageId;
    postGarage(
       {
         required String name,
@@ -30,7 +31,8 @@ class GarageCubit extends Cubit<GarageState>{
       token: CacheHelper.getString('token'),
       formdata: formData,
     ).then((value){
-      emit(AddGarageSuccessState());
+      garageId = value.data['data']['id'];
+      emit(AddGarageSuccessState(garageId));
       print(value.data);
     }).catchError((e){
       emit(AddGarageErrorState(e.toString()));

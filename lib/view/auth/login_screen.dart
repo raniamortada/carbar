@@ -39,29 +39,21 @@ class _LoginScreenState extends State<LoginScreen> {
     return BlocProvider(create: (context)=> AuthCubit(),
     child: BlocConsumer<AuthCubit, AuthState>(
       listener: (context, state){
-        if(AuthCubit.get(context).loginModel!.message != "login client successfully" ||AuthCubit.get(context).loginModel!.message != "Admin Log In Successfully" ){
-          Fluttertoast.showToast(
-            msg: "${AuthCubit.get(context).loginModel!.message}",
-            backgroundColor: Colors.red.shade400,
-          );
-        }
         if (state is LoginSuccessState) {
           Fluttertoast.showToast(
             msg: "Login_Successfully",
             backgroundColor: Colors.green,
           );
-          if(AuthCubit.get(context).loginModel != null){
             CacheHelper.setString(
-                key: 'token', value: AuthCubit.get(context).loginModel!.token)
+                key: 'token', value: state.token)
                 .then((v) {
               ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text(AppLocalizations.of(context)!.loginSuccessfully)));
-             finishNavigate(
-               context: context,
-               screen: const HomeScreen()
-             );
+              finishNavigate(
+                  context: context,
+                  screen: const HomeScreen()
+              );
             });
-          }
         }
       },
       builder: (context, state){
@@ -155,7 +147,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           if (value == null || value.isEmpty) {
                             return AppLocalizations.of(context)!.enterYour;
                           }
-                          if (value.length < 6) {
+                          if (value.length < 4) {
                             return AppLocalizations.of(context)!.characters;
                           }
                           return null;

@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:carbar/controller/client_cubit/cubit.dart';
 import 'package:carbar/controller/client_cubit/state.dart';
+import 'package:carbar/controller/company_cubit/cubit.dart';
 import 'package:carbar/controller/employee_cubit/cubit.dart';
 import 'package:carbar/controller/employee_cubit/state.dart';
 import 'package:carbar/utills/colors.dart';
@@ -31,6 +32,7 @@ class _EmployeeScreenState extends State<EmployeeScreen> {
   var totalSalaryController = TextEditingController();
   var dailySalaryController = TextEditingController();
   var numberWorkingDaysController = TextEditingController();
+  String? selectCompany;
   final picker = ImagePicker();
   List listEmployeeImage = [];
   List<XFile> listXEmployeeImage = [];
@@ -64,174 +66,201 @@ class _EmployeeScreenState extends State<EmployeeScreen> {
   }
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(create: (context)=> EmployeeCubit(),
-      child: BlocConsumer<EmployeeCubit, EmployeeState>(
-        listener: (context, state){
-          if(state is AddEmployeeSuccessState){
-            Fluttertoast.showToast(
-                msg: "${AppLocalizations.of(context)!.add_employee_successfully.toString()}",
-                backgroundColor: Colors.green.shade400);
-          }
-        },
-        builder: (context, state){
-          if(state is AddEmployeeLoadingState){
-            return Scaffold(
-              body: Center(
-                child: CircularProgressIndicator(),
-              ),
-            );
-          }else{
-            return SafeArea(
-              child: Scaffold(
-                backgroundColor: ColorManager.white,
-                body: Padding(
-                  padding:  EdgeInsets.all(16.0),
-                  child: Column(
-                    children: [
-                      buildHeader(title: AppLocalizations.of(context)!.createNewEmployee),
-                      SizedBox(height: 40,),
-                      Expanded(
-                        child: ListView(
-                          children: [
-                            buildTextField(AppLocalizations.of(context)!.fullName,fullNameEnController),
-                            buildTextField("national number",nationalNumberController),
-                            buildTextField(AppLocalizations.of(context)!.emailAddress,emailController),
-                            buildTextField(AppLocalizations.of(context)!.password,passwordController, isPassword: true),
-                            buildTextField(AppLocalizations.of(context)!.phoneNumber,phoneNumberController),
-                            buildTextField(AppLocalizations.of(context)!.jopNumber,jopNumberController),
-                            buildTextField(AppLocalizations.of(context)!.address,addressController),
-                            buildTextField(AppLocalizations.of(context)!.totalSalary,totalSalaryController),
-                            buildTextField("الأجر اليومي",dailySalaryController),
-                            buildTextField("عدد ايام العمل",numberWorkingDaysController),
-                            SizedBox(height: 20,),
-                            Center(
-                              child: Text(
-                                AppLocalizations.of(context)!.imageEmployee,
-                                style: TextStyle(
-                                    color: ColorManager.textColor,
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w700),
-                              ),
-                            ),
-                            SizedBox(
-                              height: 5,
-                            ),
-                            InkWell(
-                              onTap: () async {
-                                await getImage(
-                                    image1: employeeImage,
-                                    image2: XImageFileEmployee,
-                                    list2: listXEmployeeImage,
-                                    one: false,
-                                    list: listEmployeeImage);
-                                print('LAWYER IMAGE -----> ${listEmployeeImage}');
-                              },
-                              child: Center(
-                                child: DottedBorder(
-                                  color: ColorManager.textColor,
-                                  child: Container(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 0, vertical: 10),
-                                    child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      crossAxisAlignment:
-                                      CrossAxisAlignment.center,
-                                      children: [
-                                        Container(
-                                          height: 30,
-                                          width: 30,
-                                          child: listEmployeeImage.isEmpty
-                                              ? SvgPicture.asset(
-                                            "assets/SVG/images/ph_image-bold.svg",
-                                            fit: BoxFit.contain,
-                                          )
-                                              : Image(
-                                            image: FileImage(listEmployeeImage[0]['view']),
-                                            fit: BoxFit.fill,
-                                          ),
+    return MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (context)=> EmployeeCubit(),),
+          BlocProvider(create: (context)=> CompanyCubit()..getCompany())
+        ],
+        child: BlocConsumer<EmployeeCubit, EmployeeState>(
+          listener: (context, state){
+            if(state is AddEmployeeSuccessState){
+              Fluttertoast.showToast(
+                  msg: "${AppLocalizations.of(context)!.add_employee_successfully.toString()}",
+                  backgroundColor: Colors.green.shade400);
+            }
+          },
+          builder: (context, state){
+            if(state is AddEmployeeLoadingState){
+              return Scaffold(
+                body: Center(
+                  child: CircularProgressIndicator(),
+                ),
+              );
+            }else{
+              return SafeArea(
+                child: Scaffold(
+                  backgroundColor: ColorManager.white,
+                  body: Padding(
+                      padding:  EdgeInsets.all(16.0),
+                      child: Column(
+                        children: [
+                          buildHeader(title: AppLocalizations.of(context)!.createNewEmployee),
+                          SizedBox(height: 40,),
+                          Expanded(
+                            child: ListView(
+                              children: [
+                                buildDropdownButton(
+                                    onChange: (value) {
+                                      setState(() {
+                                        selectCompany = value;
+                                      });
+                                    },
+                                    hint: "Company Name",
+                                    item: CompanyCubit.get(context).allCompanys
+                                        .map((value) {
+                                      return DropdownMenuItem(
+                                        value: value['id'].toString(),
+                                        child: Text(
+                                          value['full_name'],
+                                          style: TextStyle(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w400,
+                                              color: Color(0xff000000)
+                                                  .withOpacity(0.74)),
                                         ),
-                                        Padding(
-                                          padding: const EdgeInsets.all(8.0),
-                                          child:Text.rich(
-                                            TextSpan(
-                                              text: "${AppLocalizations.of(context)!.dropYourImage} \n",
-                                              style: TextStyle(
-                                                color: Colors.grey,
-                                                fontSize: 10,
+                                      );
+                                    }).toList(),
+                                    value: selectCompany),
+                                SizedBox(height: 12,),
+                                buildTextField(AppLocalizations.of(context)!.fullName,fullNameEnController),
+                                buildTextField(AppLocalizations.of(context)!.emailAddress,emailController),
+                                buildTextField(AppLocalizations.of(context)!.password,passwordController, isPassword: true),
+                                buildTextField(AppLocalizations.of(context)!.phoneNumber,phoneNumberController),
+                                buildTextField(AppLocalizations.of(context)!.jopNumber,jopNumberController),
+                                buildTextField("National Number",nationalNumberController),
+                                buildTextField(AppLocalizations.of(context)!.address,addressController),
+                                buildTextField(AppLocalizations.of(context)!.totalSalary,totalSalaryController),
+                                buildTextField("الأجر اليومي",dailySalaryController),
+                                buildTextField("عدد ايام العمل",numberWorkingDaysController),
+                                SizedBox(height: 20,),
+                                Center(
+                                  child: Text(
+                                    AppLocalizations.of(context)!.imageEmployee,
+                                    style: TextStyle(
+                                        color: ColorManager.textColor,
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w700),
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: 5,
+                                ),
+                                InkWell(
+                                  onTap: () async {
+                                    await getImage(
+                                        image1: employeeImage,
+                                        image2: XImageFileEmployee,
+                                        list2: listXEmployeeImage,
+                                        one: false,
+                                        list: listEmployeeImage);
+                                    print('LAWYER IMAGE -----> ${listEmployeeImage}');
+                                  },
+                                  child: Center(
+                                    child: DottedBorder(
+                                      color: ColorManager.textColor,
+                                      child: Container(
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 0, vertical: 10),
+                                        child: Column(
+                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                          children: [
+                                            Container(
+                                              height: 30,
+                                              width: 30,
+                                              child: listEmployeeImage.isEmpty
+                                                  ? SvgPicture.asset(
+                                                "assets/SVG/images/ph_image-bold.svg",
+                                                fit: BoxFit.contain,
+                                              )
+                                                  : Image(
+                                                image: FileImage(listEmployeeImage[0]['view']),
+                                                fit: BoxFit.fill,
                                               ),
-                                              children: <TextSpan>[
+                                            ),
+                                            Padding(
+                                              padding: const EdgeInsets.all(8.0),
+                                              child:Text.rich(
                                                 TextSpan(
-                                                  text: "${AppLocalizations.of(context)!.orSelect} \n",
+                                                  text: "${AppLocalizations.of(context)!.dropYourImage} \n",
                                                   style: TextStyle(
                                                     color: Colors.grey,
                                                     fontSize: 10,
                                                   ),
+                                                  children: <TextSpan>[
+                                                    TextSpan(
+                                                      text: "${AppLocalizations.of(context)!.orSelect} \n",
+                                                      style: TextStyle(
+                                                        color: Colors.grey,
+                                                        fontSize: 10,
+                                                      ),
+                                                    ),
+                                                    TextSpan(
+                                                      text: AppLocalizations.of(context)!.clickToBrowser,
+                                                      style: TextStyle(
+                                                        color: ColorManager.textColor,
+                                                        fontSize: 10,
+                                                      ),
+                                                    ),
+                                                  ],
                                                 ),
-                                                TextSpan(
-                                                  text: AppLocalizations.of(context)!.clickToBrowser,
-                                                  style: TextStyle(
-                                                    color: ColorManager.textColor,
-                                                    fontSize: 10,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
+                                              ),
 
+                                            ),
+                                          ],
                                         ),
-                                      ],
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                            ),
-                            SizedBox(height: 50,),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Expanded(
-                                  child: CustomButtonHome(
-                                    onPressed: () {
-                                      EmployeeCubit.get(context).postEmployee(
-                                        address: addressController.text,
-                                        email: emailController.text,
-                                        full_name: fullNameEnController.text,
-                                        password: passwordController.text,
-                                        employee_photo: listXEmployeeImage,
-                                        phone: phoneNumberController.text,
-                                        job_number: jopNumberController.text,
-                                        national_number: nationalNumberController.text,
-                                        total_salary: totalSalaryController.text,
-                                        daily_salary: dailySalaryController.text,
-                                        number_working_days: numberWorkingDaysController.text,
-                                        parking_owner_id: "1",
-                                      );
-                                    },
-                                    title: AppLocalizations.of(context)!.save,
-                                    cancel: false,
-                                    color: ColorManager.textColor, textColor: ColorManager.white,
-                                  ),
+                                SizedBox(height: 50,),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Expanded(
+                                      child: CustomButtonHome(
+                                        onPressed: () {
+                                          EmployeeCubit.get(context).postEmployee(
+                                            address: addressController.text,
+                                            email: emailController.text,
+                                            full_name: fullNameEnController.text,
+                                            password: passwordController.text,
+                                            employee_photo: (listXEmployeeImage.isNotEmpty)? listXEmployeeImage : null,
+                                            phone: phoneNumberController.text,
+                                            job_number: jopNumberController.text,
+                                            national_number: nationalNumberController.text,
+                                            total_salary: totalSalaryController.text,
+                                            daily_salary: dailySalaryController.text,
+                                            number_working_days: numberWorkingDaysController.text,
+                                            company_id : selectCompany.toString(),
+                                          );
+                                        },
+                                        title: AppLocalizations.of(context)!.save,
+                                        cancel: false,
+                                        color: ColorManager.textColor, textColor: ColorManager.white,
+                                      ),
+                                    ),
+                                    SizedBox(width: 20,),
+                                    Expanded(
+                                      child: CustomButtonHome(onPressed: (){Navigator.pop(context);},
+                                        title: AppLocalizations.of(context)!.cancel, color: ColorManager.white,
+                                        cancel: true,
+                                        textColor:ColorManager.textColor ,),
+                                    )
+                                  ],
                                 ),
-                                SizedBox(width: 20,),
-                                Expanded(
-                                  child: CustomButtonHome(onPressed: (){Navigator.pop(context);},
-                                    title: AppLocalizations.of(context)!.cancel, color: ColorManager.white,
-                                    cancel: true,
-                                    textColor:ColorManager.textColor ,),
-                                )
                               ],
                             ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  )
+                          ),
+                        ],
+                      )
+                  ),
                 ),
-              ),
-            );
-          }
-        },
-      ),
+              );
+            }
+          },
+        ),
     );
   }
   Future<void> getImage({image1, image2, list, bool one = true, list2}) =>

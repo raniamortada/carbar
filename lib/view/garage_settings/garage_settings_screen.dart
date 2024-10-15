@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:carbar/view/number_of_cars/number_of_cars_screen.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:carbar/controller/garage_cubit/cubit.dart';
 import 'package:carbar/controller/garage_cubit/state.dart';
@@ -53,7 +54,17 @@ class _GarageSettingsScreenState extends State<GarageSettingsScreen> {
   Widget build(BuildContext context) {
     return BlocProvider(create: (context)=> GarageCubit(),
     child: BlocConsumer<GarageCubit, GarageState>(
-      listener: (context, state){},
+      listener: (context, state){
+        if(state is AddGarageSuccessState){
+          navigateTo(
+            context: context,
+            screen: NumberOfCarsScreen(
+              garageId: state.garageId,
+              garageShape: title,
+            )
+          );
+        }
+      },
       builder: (context, state){
         if(state is AddGarageLoadingState){
           return Scaffold(body: Center(child: CircularProgressIndicator(),),);
