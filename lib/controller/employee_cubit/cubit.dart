@@ -13,7 +13,7 @@ class EmployeeCubit extends Cubit<EmployeeState>{
 
   postEmployee(
       {
-        required String parking_owner_id,
+        required String company_id,
         required String job_number,
         required String full_name,
         required String national_number,
@@ -29,14 +29,14 @@ class EmployeeCubit extends Cubit<EmployeeState>{
       )async {
     emit(AddEmployeeLoadingState());
     FormData formData= FormData.fromMap({
-      "parking_owner_id":parking_owner_id,
+      "company_id":company_id,
       "job_number":job_number,
       "full_name":full_name,
       "email" : email,
       "national_number":national_number,
       "phone":phone,
       "password":password,
-      "client_address":address,
+      "address" : address,
       "total_salary":total_salary,
       "daily_salary":daily_salary,
       "number_working_days":number_working_days,

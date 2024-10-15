@@ -1,8 +1,6 @@
 import 'dart:io';
 import 'package:carbar/controller/customer_account_cubit/cubit.dart';
 import 'package:carbar/controller/customer_account_cubit/state.dart';
-import 'package:carbar/controller/expense_cubit/cubit.dart';
-import 'package:carbar/controller/expense_cubit/state.dart';
 import 'package:carbar/utills/colors.dart';
 import 'package:carbar/utills/components.dart';
 import 'package:flutter/material.dart';
@@ -164,7 +162,7 @@ class _AddCustomerAccountScreenState extends State<AddCustomerAccountScreen> {
                                       onPressed: () {
                                         CustomerAccountCubit.get(context).postCustomerAccount(
                                             attachments: (listXIDImage.isNotEmpty)?listXIDImage : null,
-                                            notes: (descriptionController.text.isNotEmpty)? descriptionController.text : null,
+                                            note: (descriptionController.text.isNotEmpty)? descriptionController.text : null,
                                             amount_paid: amountPaidController.text,
                                             item_name: itemNameController.text,
                                             remaining_amount: "${int.parse(totalPriceController.text) - int.parse(amountPaidController.text)- int.parse(discountController.text)}",

@@ -42,8 +42,8 @@ class AuthCubit extends Cubit<AuthState>{
           "password":password,
         }
     ).then((value){
-      emit(LoginSuccessState());
       token = value.data['token'];
+      emit(LoginSuccessState(token));
       loginModel = LoginModel.fromJson(value.data);
       print(value.data);
     }).catchError((e){

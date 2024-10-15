@@ -1,17 +1,19 @@
 class AppConstant{
   static const String baseUrl = "https://invoiceer.space/api";
   static const String registerEndpoint = "/admin";
-  static const String loginEndpoint = "/admin/login";
+  static const String loginEndpoint = "/client/login";
   static const String addClientEndpoint = "/client/store";
   static const String addSalaryEndpoint = "/salary/store";
   static const String addGarageEndpoint = "/garage/store";
   static const String addInvoiceEndpoint = "/invoice";
   static const String addPartnerEndpoint = "/ShareholdersCompanies/";
+  static const String addNumberCarEndpoint = "/parking-setting";
   static const String addExpenseTypeEndpoint = "/type-expense/";
   static const String addExpenseEndpoint = "/expense/";
   static const String addCustomerAccountEndpoint = "/customer-accounts/";
   static const String addReservationEndpoint = "/reservation/store";
   static const String addEmployeeEndpoint = "/employee";
+  static const String addCompanyEndpoint = "/company";
   static const String addParkingPowerEndpoint = "/parking-owner";
   static const String addParkingSettingEndpoint = "/parking-setting";
   static const String getClientEndpoint = "/client/";
@@ -26,4 +28,7 @@ class AppConstant{
   static const String getExpenseTypeEndpoint = "/type-expense";
   static const String getExpenseEndpoint = "/expense";
   static const String getCustomerAccountEndpoint = "/customer-accounts";
+  static const String getCompanyEndpoint = "/company";
+  static const String getCompanyTypeEndpoint = "/type-company";
+  static const String getNumberCarEndpoint = "/parking-setting";
 }
