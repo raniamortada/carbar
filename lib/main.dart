@@ -5,6 +5,7 @@ import 'package:carbar/view/expense/expense_add_screen.dart';
 import 'package:carbar/view/garage_settings/garage_settings_screen.dart';
 import 'package:carbar/view/home/home_screen.dart';
 import 'package:carbar/view/number_of_cars/number_of_cars_screen.dart';
+import 'package:carbar/view/salary/salary_screen.dart';
 import 'package:carbar/view/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

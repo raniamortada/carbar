@@ -1,5 +1,6 @@
 import 'dart:io';
-import 'package:carbar/controller/client_cubit/state.dart';
+import 'package:carbar/controller/employee_cubit/cubit.dart';
+import 'package:carbar/controller/employee_cubit/state.dart';
 import 'package:carbar/controller/salary_cubit/cubit.dart';
 import 'package:carbar/controller/salary_cubit/state.dart';
 import 'package:carbar/utills/colors.dart';
@@ -8,7 +9,6 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:image_picker/image_picker.dart';
 
 class SalaryScreen extends StatefulWidget {
@@ -18,14 +18,22 @@ class SalaryScreen extends StatefulWidget {
 }
 
 class _SalaryScreenState extends State<SalaryScreen> {
-  var opponentController = TextEditingController();
-  var salaryController = TextEditingController();
-  var statusController = TextEditingController();
+  var countDayWorkingController = TextEditingController();
+  var amountDayController = TextEditingController();
+  var totalAmountController = TextEditingController();
+  var descriptionController = TextEditingController();
+  var totalDiscountAmountController = TextEditingController();
+  var totalAmountIncentivesController = TextEditingController();
+  var socialSecurityAmountController = TextEditingController();
+  var amountDueController = TextEditingController();
+  var amountPaidController = TextEditingController();
+  var remainingAmountController = TextEditingController();
+  String? selectEmployee;
   final picker = ImagePicker();
-  List listClientImage = [];
-  List<XFile> listXClientImage = [];
-  XFile? XImageFileClient;
-  File? clientImage;
+  XFile? XImageFileAttachment;
+  File? attachmentImage;
+  List listAttachmentImage = [];
+  List<XFile> listXAttachmentImage = [];
   Future<void> getProfileImageByCam(
       {image1, image2, list, list2, one}) async {
     XFile? imageFileProfile =
@@ -53,160 +61,204 @@ class _SalaryScreenState extends State<SalaryScreen> {
   }
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(create: (context)=> SalaryCubit(),
-    child: BlocConsumer<SalaryCubit, SalaryState>(
-      listener: (context, state){
-        if(state is AddClientSuccessState){
-          Fluttertoast.showToast(
-              msg: "Add Salary Successfully",
-              backgroundColor: Colors.green.shade400);
-        }
-      },
-      builder: (context, state){
-        if(state is AddSalaryLoadingState){
-          return Scaffold(
-            body: Center(child: CircularProgressIndicator(),),
-          );
-        }else{
-          return SafeArea(
-            child: Scaffold(
-              backgroundColor: ColorManager.white,
-              body: Padding(
-                  padding: EdgeInsets.all(16.0),
-                  child: Column(
-                    children: [
-                      buildHeader(title: "إضافة عميل جديد"),
-                      SizedBox(
-                        height: 40,
-                      ),
-                      Expanded(
-                        child: ListView(
-                          children: [
-                            buildTextField("opponen", opponentController),
-                            buildTextField("salary", salaryController),
-                            buildTextField("status", statusController),
-                            SizedBox(height: 20),
-                            Center(
-                              child: Text(
-                                "صورة العميل",
-                                style: TextStyle(
-                                    color: ColorManager.textColor,
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w700),
-                              ),
-                            ),
-                            SizedBox(
-                              height: 5,
-                            ),
-                            InkWell(
-                              onTap: () async {
-                                await getImage(
-                                    image1: clientImage,
-                                    image2: XImageFileClient,
-                                    list2: listXClientImage,
-                                    one: false,
-                                    list: listClientImage);
-                                print('LAWYER IMAGE -----> ${listClientImage}');
-                              },
-                              child: Center(
-                                child: DottedBorder(
-                                  color: ColorManager.textColor,
-                                  child: Container(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 0, vertical: 10),
-                                    child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      crossAxisAlignment:
-                                      CrossAxisAlignment.center,
-                                      children: [
-                                        Container(
-                                          height: 30,
-                                          width: 30,
-                                          child: listClientImage.isEmpty
-                                              ? SvgPicture.asset(
-                                            "assets/SVG/images/ph_image-bold.svg",
-                                            fit: BoxFit.contain,
-                                          )
-                                              : Image(
-                                            image: FileImage(listClientImage[0]['view']),
-                                            fit: BoxFit.fill,
-                                          ),
-                                        ),
-                                        Padding(
-                                          padding: const EdgeInsets.all(8.0),
-                                          child: RichText(
-                                            textAlign: TextAlign.center,
-                                            text: TextSpan(
-                                              text:
-                                              "Drop Your Image\n"
-                                                  "orSelect",
+    return MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (context)=> SalaryCubit()),
+          BlocProvider(create: (context)=> EmployeeCubit()..getEmployee())
+        ],
+        child: BlocConsumer<SalaryCubit, SalaryState>(
+          listener: (context, state){},
+          builder: (context, state){
+            if(state is AddSalaryLoadingState){
+              return Scaffold(
+                body: Center(child: CircularProgressIndicator(),),
+              );
+            }else{
+              return SafeArea(
+                child: Scaffold(
+                  backgroundColor: ColorManager.white,
+                  body: Padding(
+                      padding: EdgeInsets.all(16.0),
+                      child: Column(
+                        children: [
+                          buildHeader(title: "إضافة عميل جديد"),
+                          SizedBox(
+                            height: 40,
+                          ),
+                          Expanded(
+                            child: ListView(
+                              children: [
+                                BlocConsumer<EmployeeCubit, EmployeeState>(
+                                  listener: (context, state){},
+                                  builder: (context, state){
+                                    return buildDropdownButton(
+                                        onChange: (value) {
+                                          setState(() {
+                                            selectEmployee = value;
+                                          });
+                                        },
+                                        hint: "Employee Name",
+                                        item: EmployeeCubit.get(context).allEmployees
+                                            .map((value) {
+                                          return DropdownMenuItem(
+                                            value: value['id'].toString(),
+                                            child: Text(
+                                              value['full_name'],
                                               style: TextStyle(
-                                                  color: Colors.grey,
-                                                  fontSize: 10),
-                                              children: <TextSpan>[
-                                                TextSpan(
-                                                  text: "Click To Browser",
-                                                  style: TextStyle(
-                                                      color:
-                                                      ColorManager.textColor,
-                                                      fontSize: 10),
-                                                ),
-                                              ],
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.w400,
+                                                  color: Color(0xff000000)
+                                                      .withOpacity(0.74)),
                                             ),
-                                          ),
+                                          );
+                                        }).toList(),
+                                        value: selectEmployee);
+                                  },
+                                ),
+                                SizedBox(height: 12,),
+                                buildTextField("Count Days Working", countDayWorkingController),
+                                buildTextField("Amount Day", amountDayController,
+                                onChange: (String? value){
+                                  setState(() {
+                                  });
+                                }
+                                ),
+                                buildTextField(
+                                    (amountDayController.text.isNotEmpty &&countDayWorkingController.text.isNotEmpty )? "${int.parse(countDayWorkingController.text) * int.parse(amountDayController.text)}": "Total Amount",
+                                    totalAmountController,
+                                onChange: (String? value){
+                                  setState(() {
+                                    value = "${int.parse(countDayWorkingController.text) * int.parse(amountDayController.text)}";
+                                    totalAmountController.text = "${int.parse(countDayWorkingController.text) * int.parse(amountDayController.text)}";
+                                  });
+                                }
+                                ),
+                                buildTextField("Total Discount Amount", totalDiscountAmountController),
+                                buildTextField("Total Amount Incentives", totalAmountIncentivesController),
+                                buildTextField("Social Security Amount", socialSecurityAmountController,
+                                onChange: (String? value){
+                                  setState(() {
+                                    totalAmountController.text = "${int.parse(countDayWorkingController.text) * int.parse(amountDayController.text)}";
+                                  });
+                                }
+                                ),
+                                buildTextField(
+                                  (totalAmountController.text.isNotEmpty && totalDiscountAmountController.text.isNotEmpty && totalAmountIncentivesController.text.isNotEmpty && socialSecurityAmountController.text.isNotEmpty)?
+                                  "${int.parse(totalAmountController.text) - (int.parse(totalDiscountAmountController.text) + int.parse(totalAmountIncentivesController.text) - int.parse(socialSecurityAmountController.text))}" : "Amount Due", amountDueController,
+                                onChange: (String? value){
+                                    setState(() {
+                                      value = "${int.parse(totalAmountController.text) - (int.parse(totalDiscountAmountController.text) + int.parse(totalAmountIncentivesController.text) - int.parse(socialSecurityAmountController.text))}";
+                                      amountDueController.text = "${int.parse(totalAmountController.text) - (int.parse(totalDiscountAmountController.text) + int.parse(totalAmountIncentivesController.text) - int.parse(socialSecurityAmountController.text))}";
+
+                                    });
+                                }),
+                                buildTextField("Amount Paid", amountPaidController,
+                                onChange: (String? value){
+                                  setState(() {
+                                    amountDueController.text = "${int.parse(totalAmountController.text) - (int.parse(totalDiscountAmountController.text) + int.parse(totalAmountIncentivesController.text) - int.parse(socialSecurityAmountController.text))}";
+                                  });
+                                }
+                                ),
+                                buildTextField(
+                                  (amountDueController.text.isNotEmpty && amountPaidController.text.isNotEmpty)?"${int.parse(amountDueController.text) - int.parse(amountPaidController.text)}" : "Remaining Amount", remainingAmountController,
+                                onChange: (String? value){
+                                  value = "${int.parse(amountDueController.text) - int.parse(amountPaidController.text)}";
+                                  remainingAmountController.text = "${int.parse(amountDueController.text) - int.parse(amountPaidController.text)}";
+                                }
+                                ),
+                                SizedBox(height: 20),
+                                Center(
+                                  child: Column(
+                                    children: [
+                                      Text(
+                                        "إضافة كافة الملاحظات",
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 16,
+                                          color: ColorManager.textColor,
                                         ),
-                                      ],
-                                    ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-                              ),
-                            ),
-                            SizedBox(
-                              height: 20,
-                            ),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Expanded(
-                                  child: CustomButtonHome(
-                                    onPressed: () {
-                                      SalaryCubit.get(context).postSalary(
-                                          status: statusController.text,
-                                          salary: salaryController.text,
-                                          opponent: opponentController.text
-                                      );
-                                    },
-                                    title: "Save",
-                                    cancel: false,
-                                    textColor: ColorManager.white,
-                                  ),
+                                buildTextFieldMaxlin("إضافة مرفقات", descriptionController),
+                                SizedBox(height: 10),
+                                ButtonId(onPressed: ()async{
+                                  await getImage(
+                                      image1: attachmentImage,
+                                      image2: XImageFileAttachment,
+                                      list2: listXAttachmentImage,
+                                      one: false,
+                                      list: listAttachmentImage);
+                                }, title: "Add Attachment"),
+                                SizedBox(height: 20,),
+                                GridView.builder(
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  shrinkWrap: true,
+                                  itemCount: listAttachmentImage.length,
+                                  gridDelegate:
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                      crossAxisCount: 4),
+                                  itemBuilder: (c, i) {
+                                    return buildCustomContainer(
+                                        file: listAttachmentImage[i]['view']);
+                                  },
                                 ),
                                 SizedBox(
-                                  width: 20,
+                                  height: 20,
                                 ),
-                                Expanded(
-                                  child: CustomButtonHome(
-                                    onPressed: () {
-                                      Navigator.pop(context);
-                                    },
-                                    title: "Cancel",
-                                    cancel: true,
-                                    textColor: ColorManager.textColor,
-                                  ),
-                                )
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Expanded(
+                                      child: CustomButtonHome(
+                                        onPressed: () {
+                                          SalaryCubit.get(context).postSalary(
+                                              employee_id: selectEmployee.toString(),
+                                              count_days_working: countDayWorkingController.text,
+                                              amount_day: amountDayController.text,
+                                              total_amount: totalAmountController.text,
+                                              total_discount_amount: totalDiscountAmountController.text,
+                                              total_amount_incentives: totalAmountIncentivesController.text,
+                                              social_security_amount: socialSecurityAmountController.text,
+                                              amount_due: amountDueController.text,
+                                              amount_paid: amountPaidController.text,
+                                              remaining_amount: remainingAmountController.text,
+                                            notes: (descriptionController.text.isNotEmpty)? descriptionController.text: null,
+                                            attachments: listXAttachmentImage
+                                          );
+                                        },
+                                        title: "Save",
+                                        cancel: false,
+                                        textColor: ColorManager.white,
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      width: 20,
+                                    ),
+                                    Expanded(
+                                      child: CustomButtonHome(
+                                        onPressed: () {
+                                          Navigator.pop(context);
+                                        },
+                                        title: "Cancel",
+                                        cancel: true,
+                                        textColor: ColorManager.textColor,
+                                      ),
+                                    )
+                                  ],
+                                ),
                               ],
                             ),
-                          ],
-                        ),
+                          )
+                        ],
                       )
-                    ],
-                  )
-              ),
-            ),
-          );
-        }
-      },
-    ),
+                  ),
+                ),
+              );
+            }
+          },
+        ),
     );
   }
   Future<void> getImage({image1, image2, list, bool one = true, list2}) =>
