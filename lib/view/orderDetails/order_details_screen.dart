@@ -1,31 +1,33 @@
+import 'package:carbar/utills/colors.dart';
+import 'package:carbar/utills/components.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class OrderDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: Icon(Icons.close),
-          onPressed: () {
-            Navigator.pop(context);
-          },
-        ),
-        title: Text('Order Details'),
-        centerTitle: true,
-      ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            // Header with logo and details
+            buildHeader(title: "Order Details"),
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+             // mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  //crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('اسم المنشأة', style: TextStyle(fontWeight: FontWeight.bold)),
+                    Column(crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        SvgPicture.asset(
+                          'assets/SVG/images/order.svg',
+                          width: 50,
+                          height: 30,
+                        ),
+                        Text('اسم المنشأة', style: TextStyle(fontWeight: FontWeight.bold)),
+                      ],
+                    ),
                     SizedBox(height: 5),
                     Row(
                       children: [
@@ -49,10 +51,6 @@ class OrderDetailsScreen extends StatelessWidget {
                       ],
                     ),
                   ],
-                ),
-                CircleAvatar(
-                  radius: 30,
-                  backgroundImage: AssetImage('assets/logo.png'), // Replace with your image
                 ),
               ],
             ),
@@ -167,19 +165,29 @@ class OrderDetailsScreen extends StatelessWidget {
 
             // Buttons at the bottom
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                ElevatedButton(
-                  onPressed: () {
-                    // Action for "الصفحة الرئيسية"
-                  },
-                  child: Text('الصفحة الرئيسية'),
+                Expanded(
+                  child: CustomButtonHome(
+                    cancel: false,
+                    onPressed: () {
+                    },
+                    title: "طباعة الوصل",
+                    color: ColorManager.textColor,
+                    textColor: ColorManager.white,
+                  ),
                 ),
-                ElevatedButton(
-                  onPressed: () {
-                    // Action for "طباعة الوصل"
-                  },
-                  child: Text('طباعة الوصل'),
+                SizedBox(width: 20),
+                Expanded(
+                  child: CustomButtonHome(
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                    title: "الصفحة الرئيسية",
+                    cancel: true,
+                    color: ColorManager.white,
+                    textColor: ColorManager.textColor,
+                  ),
                 ),
               ],
             ),
