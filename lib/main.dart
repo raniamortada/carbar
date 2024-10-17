@@ -16,7 +16,10 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import 'shared/local/cach_helper.dart';
 import 'shared/remote/dio.dart';
+import 'view/add_new_card/add_new_card_screen.dart';
 import 'view/orderDetails/order_details_screen.dart';
+import 'view/payment_details/payment_details_screen.dart';
+import 'view/payment_options/payment_options_screen.dart';
 import 'view/vehicle_expenses/vehicle_expenses_screen.dart';
 
 
@@ -69,7 +72,7 @@ class MyApp extends StatelessWidget {
               supportedLocales: AppLocalizations.supportedLocales,
               locale: state.locale,
               debugShowCheckedModeBanner: false,
-              home: OrderDetailsScreen()
+              home: AddNewCardScreen()
               //(CacheHelper.getString('token')!= '') ? const HomeScreen() : const LoginScreen(),
             );
           }

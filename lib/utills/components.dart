@@ -1031,6 +1031,169 @@ class _DrawerWidgetState extends State<DrawerWidget> {
     );
   }
 }
+Widget buildCardOptions() {
+  return Column(
+    children: [
+      buildCardTile('Axis Bank', '**** **** **** 8395',
+
+          'assets/SVG/images/logos_mastercard.svg' , Colors.red),
+      SizedBox(height: 8),
+      buildCardTile('HDFC Bank', '**** **** **** 6246',
+          'assets/SVG/images/logos_visa.svg', Colors.blue),
+      SizedBox(height: 8),
+      GestureDetector(
+        onTap: () {
+          // إضافة كارد جديد
+        },
+        child: Row(
+          children: [
+            Icon(Icons.add, color: Colors.blue),
+            SizedBox(width: 8),
+            Text('Add New Card', style: TextStyle(color: Colors.blue)),
+          ],
+        ),
+      ),
+    ],
+  );
+}
+Widget buildCardTile(String bankName,
+    String cardNumber,
+    String svgAsset,
+
+    Color color) {
+  return Container(
+    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(8),
+      boxShadow: [
+        BoxShadow(
+          color: Colors.grey.withOpacity(0.1),
+          blurRadius: 8,
+          spreadRadius: 4,
+        ),
+      ],
+    ),
+    child: Row(
+      children: [
+        SvgPicture.asset(
+          svgAsset,
+          width: 32,
+          height: 20,
+        ),
+        SizedBox(width: 16),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(bankName, style: TextStyle(fontWeight: FontWeight.bold)),
+              SizedBox(height: 4),
+              Text(cardNumber),
+            ],
+          ),
+        ),
+        Radio(
+          value: true,
+          groupValue: true,
+          onChanged: (value) {
+            // تغيير الكارد المختار
+          },
+        ),
+      ],
+    ),
+  );
+}
+Widget buildBottomSection() {
+  return Row(
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    children: [
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('JOD 10', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+          GestureDetector(
+            onTap: () {
+              // عرض الفاتورة المفصلة
+            },
+            child: Text('View detailed bill', style: TextStyle(color: Colors.blue)),
+          ),
+        ],
+      ),
+      ElevatedButton(
+        onPressed: () {
+          // تنفيذ الدفع
+        },
+        child: Text('Payment'),
+        style: ElevatedButton.styleFrom(
+          padding: EdgeInsets.symmetric(horizontal: 32, vertical: 16), backgroundColor: Colors.blue,
+        ),
+      ),
+    ],
+  );
+}
+Widget buildOrderSummary() {
+  return Container(
+    padding: EdgeInsets.all(16),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(8),
+      boxShadow: [
+        BoxShadow(
+          color: Colors.grey.withOpacity(0.1),
+          blurRadius: 8,
+          spreadRadius: 4,
+        ),
+      ],
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Image.asset(
+                "assets/image/unsplash_kP6knT7tjn4.png",
+                width: 60,
+                height: 60,
+                fit: BoxFit.cover,
+              ),
+            ),
+            SizedBox(width: 16),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Order Summary', style: TextStyle(fontWeight: FontWeight.bold)),
+                SizedBox(height: 8),
+                Row(
+                  children: [
+                    Text('name store\nQty: 2'),
+                    SizedBox(width: 40,),
+                    Text('car washing'),
+                  ],
+                ),
+              ],
+            ),
+          ],
+        ),
+        SizedBox(height: 16),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.location_pin, color: Colors.grey),
+                SizedBox(width: 8),
+                Text('jordan, irbid'),
+              ],
+            ),
+            Text('JOD 10', style: TextStyle(fontWeight: FontWeight.bold)),
+          ],
+        ),
+      ],
+    ),
+  );
+}
 
 
 // Widget buildDrawerListTile(
