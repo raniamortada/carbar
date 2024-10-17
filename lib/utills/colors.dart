@@ -9,5 +9,8 @@ class ColorManager {
   static Color CardColor=const Color(0xFFFCFCFC);
   static Color black =const Color(0xFF1E1F26);
   static Color white=Colors.white;
+  static Color blue = Colors.blue;
+  static Color red =const Color(0xFFFF2828);
+  static Color orang =const Color(0xFFFAB639);
 
 }
