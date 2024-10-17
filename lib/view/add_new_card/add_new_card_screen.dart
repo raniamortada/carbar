@@ -150,21 +150,10 @@ class AddNewCardScreen extends StatelessWidget {
 
               SizedBox(
                 width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () {
-
-                  },
-                  child: Text('Save card and Proceed',
-                    style: TextStyle(color: ColorManager.white),),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue,
-                    padding: EdgeInsets.symmetric(vertical: 16),
-                    textStyle: TextStyle(fontSize: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                ),
+                child:    buildCustomButton(
+                    text: "Save card and Proceed",
+                    backgroundColor: ColorManager.blue,
+                    onPressed: (){})
               ),
             ],
           ),

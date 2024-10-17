@@ -1,3 +1,5 @@
+import 'package:carbar/utills/colors.dart';
+import 'package:carbar/utills/components.dart';
 import 'package:flutter/material.dart';
 
 
@@ -75,24 +77,10 @@ class ShowPaymentDetailsScreen extends StatelessWidget {
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.blue),
               ),
               Spacer(),
-              ElevatedButton(
-                onPressed: () {
-                  // Action for payment button
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
-                  padding: EdgeInsets.symmetric(vertical: 15),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
-                child: Center(
-                  child: Text(
-                    'Payment',
-                    style: TextStyle(color: Colors.white, fontSize: 16),
-                  ),
-                ),
-              ),
+              buildCustomButton(
+                  text: "payment",
+                  backgroundColor: ColorManager.blue,
+                  onPressed: (){})
             ],
           ),
         ),

@@ -1194,6 +1194,29 @@ Widget buildOrderSummary() {
     ),
   );
 }
+Widget buildCustomButton({
+  required String text,
+  required Color backgroundColor,
+  required VoidCallback onPressed,
+}) {
+  return ElevatedButton(
+    onPressed: onPressed,
+    style: ElevatedButton.styleFrom(
+      backgroundColor: backgroundColor,
+      padding: EdgeInsets.symmetric(vertical: 15),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
+      ),
+    ),
+    child: Center(
+      child: Text(
+        text,
+        style: TextStyle(color: Colors.white, fontSize: 16),
+      ),
+    ),
+  );
+}
+
 
 
 // Widget buildDrawerListTile(
