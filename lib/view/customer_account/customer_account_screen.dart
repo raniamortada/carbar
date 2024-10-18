@@ -9,6 +9,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+
 class AddCustomerAccountScreen extends StatefulWidget {
   @override
   State<AddCustomerAccountScreen> createState() => _AddCustomerAccountScreenState();

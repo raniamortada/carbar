@@ -1,8 +1,7 @@
-
 import 'package:carbar/utills/colors.dart';
 import 'package:carbar/utills/components.dart';
 import 'package:flutter/material.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class EditProfileScreen extends StatefulWidget {
   @override
@@ -11,6 +10,7 @@ class EditProfileScreen extends StatefulWidget {
 
 class _EditProfileScreenState extends State<EditProfileScreen> {
   final TextEditingController companyNameController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -18,9 +18,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         backgroundColor: Colors.white,
         elevation: 0,
         title: Text(
-          'Edit Profile',
-          style: TextStyle(color: Colors.black,
-              fontWeight: FontWeight.bold),
+          AppLocalizations.of(context)!.editProfile,
+          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
         ),
       ),
       body: Padding(
@@ -32,7 +31,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 children: [
                   CircleAvatar(
                     radius: 60,
-                    backgroundImage:AssetImage(
+                    backgroundImage: AssetImage(
                       'assets/image/Ellipse 2.3.png', // Replace with actual image URL
                     ),
                   ),
@@ -54,7 +53,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             ),
             SizedBox(height: 16),
             Text(
-              'Ryo alif ramadhan',
+              'Ryo alif ramadhan', // يمكن أيضًا ترجمة هذا النص إذا كان مدعومًا في ملفات الترجمة
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -62,28 +61,27 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             ),
             SizedBox(height: 4),
             Text(
-              'mail@mail.com',
+              'mail@mail.com', // يمكن أيضًا ترجمة هذا النص إذا كان مدعومًا في ملفات الترجمة
               style: TextStyle(
                 fontSize: 16,
                 color: Colors.grey[600],
               ),
             ),
             SizedBox(height: 24),
-            buildTextField("Full Name", companyNameController),
-            buildTextField("Location", companyNameController),
+            buildTextField(AppLocalizations.of(context)!.fullName, companyNameController),
+            buildTextField(AppLocalizations.of(context)!.location, companyNameController),
             buildTextField("00962 000000000", companyNameController),
-            buildTextField("mail@gmail.com", companyNameController),
-
+            buildTextField(AppLocalizations.of(context)!.email, companyNameController), // ترجمة البريد الإلكتروني
 
             Spacer(),
             buildCustomButton(
-                text: "Save",
-                backgroundColor: ColorManager.orang,
-                onPressed: (){}),
+              text: AppLocalizations.of(context)!.save,
+              backgroundColor: ColorManager.orang,
+              onPressed: () {},
+            ),
           ],
         ),
       ),
     );
   }
-
 }

@@ -127,11 +127,11 @@ class _EmployeeScreenState extends State<EmployeeScreen> {
                                 buildTextField(AppLocalizations.of(context)!.password,passwordController, isPassword: true),
                                 buildTextField(AppLocalizations.of(context)!.phoneNumber,phoneNumberController),
                                 buildTextField(AppLocalizations.of(context)!.jopNumber,jopNumberController),
-                                buildTextField("National Number",nationalNumberController),
+                                buildTextField(AppLocalizations.of(context)!.nationalNumber,nationalNumberController),
                                 buildTextField(AppLocalizations.of(context)!.address,addressController),
                                 buildTextField(AppLocalizations.of(context)!.totalSalary,totalSalaryController),
-                                buildTextField("الأجر اليومي",dailySalaryController),
-                                buildTextField("عدد ايام العمل",numberWorkingDaysController),
+                                buildTextField(AppLocalizations.of(context)!.dailyWage,dailySalaryController),
+                                buildTextField(AppLocalizations.of(context)!.numberOfWorkingDays,numberWorkingDaysController),
                                 SizedBox(height: 20,),
                                 Center(
                                   child: Text(

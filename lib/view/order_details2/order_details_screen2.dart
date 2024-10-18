@@ -2,6 +2,7 @@ import 'package:carbar/utills/colors.dart';
 import 'package:carbar/utills/components.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class OrderDetailsScreen2 extends StatefulWidget {
   @override
@@ -17,22 +18,23 @@ class _OrderDetailsScreen2State extends State<OrderDetailsScreen2> {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              buildHeader(title: "Order Details"),
+              buildHeader(title: AppLocalizations.of(context)!.orderDetails),
               Column(
-//crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Column(crossAxisAlignment: CrossAxisAlignment.center,
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       SvgPicture.asset(
                         'assets/SVG/images/order.svg',
                         width: 50,
                         height: 30,
                       ),
-                      Text('اسم المنشأة', style: TextStyle(fontWeight: FontWeight.bold)),
+                      Text(AppLocalizations.of(context)!.businessName, style: TextStyle(fontWeight: FontWeight.bold)),
                     ],
                   ),
                   SizedBox(height: 5),
-                  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Column(
                         children: [
@@ -43,9 +45,8 @@ class _OrderDetailsScreen2State extends State<OrderDetailsScreen2> {
                                 width: 14,
                                 height: 14,
                               ),
-
                               SizedBox(width: 5),
-                              Text(' رقم الهاتف المنشاه'),
+                              Text(AppLocalizations.of(context)!.companyPhoneNumber),
                             ],
                           ),
                           Padding(
@@ -58,7 +59,7 @@ class _OrderDetailsScreen2State extends State<OrderDetailsScreen2> {
                                   height: 14,
                                 ),
                                 SizedBox(width: 5),
-                                Text('البريد الإلكتروني'),
+                                Text(AppLocalizations.of(context)!.email),
                               ],
                             ),
                           ),
@@ -72,7 +73,7 @@ class _OrderDetailsScreen2State extends State<OrderDetailsScreen2> {
                                   height: 14,
                                 ),
                                 SizedBox(width: 5),
-                                Text('اسم العميل'),
+                                Text(AppLocalizations.of(context)!.clientName),
                               ],
                             ),
                           ),
@@ -87,9 +88,8 @@ class _OrderDetailsScreen2State extends State<OrderDetailsScreen2> {
                                 width: 14,
                                 height: 14,
                               ),
-
                               SizedBox(width: 5),
-                              Text('الموقع موقع'),
+                              Text(AppLocalizations.of(context)!.location),
                             ],
                           ),
                           Row(
@@ -100,7 +100,7 @@ class _OrderDetailsScreen2State extends State<OrderDetailsScreen2> {
                                 height: 14,
                               ),
                               SizedBox(width: 5),
-                              Text('الوقت والتاريخ'),
+                              Text(AppLocalizations.of(context)!.dateTime),
                             ],
                           ),
                           Row(
@@ -111,7 +111,7 @@ class _OrderDetailsScreen2State extends State<OrderDetailsScreen2> {
                                 height: 14,
                               ),
                               SizedBox(width: 5),
-                              Text('رقم هاتف عميل'),
+                              Text(AppLocalizations.of(context)!.clientPhone),
                             ],
                           ),
                         ],
@@ -130,7 +130,7 @@ class _OrderDetailsScreen2State extends State<OrderDetailsScreen2> {
                     height: 14,
                   ),
                   SizedBox(width: 5),
-                  Text('الوقت والتاريخ'),
+                  Text(AppLocalizations.of(context)!.dateTime),
                   SizedBox(width: 140,),
                   SvgPicture.asset(
                     'assets/SVG/images/time.svg',
@@ -138,7 +138,7 @@ class _OrderDetailsScreen2State extends State<OrderDetailsScreen2> {
                     height: 14,
                   ),
                   SizedBox(width: 5),
-                  Text('الرقم المحاسبي'),
+                  Text(AppLocalizations.of(context)!.accountNumber),
                 ],
               ),
               Container(
@@ -159,11 +159,10 @@ class _OrderDetailsScreen2State extends State<OrderDetailsScreen2> {
                           foregroundColor: Colors.white,
                         ),
                         SizedBox(width: 10),
-
                       ],
                     ),
                     SizedBox(height: 5,),
-                    Text("وقت الحجز",style: TextStyle(color: Colors.grey)),
+                    Text(AppLocalizations.of(context)!.bookingTime, style: TextStyle(color: Colors.grey)),
                     Text('12:12:12 am - 12-12-12 pm'),
                     SizedBox(height: 15),
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -177,9 +176,8 @@ class _OrderDetailsScreen2State extends State<OrderDetailsScreen2> {
                                   width: 14,
                                   height: 14,
                                 ),
-
                                 SizedBox(width: 5),
-                                Text('الحساب الكلي'),
+                                Text(AppLocalizations.of(context)!.totalAccount),
                               ],
                             ),
                             Padding(
@@ -192,7 +190,7 @@ class _OrderDetailsScreen2State extends State<OrderDetailsScreen2> {
                                     height: 14,
                                   ),
                                   SizedBox(width: 5),
-                                  Text('الخصومات'),
+                                  Text(AppLocalizations.of(context)!.discounts),
                                 ],
                               ),
                             ),
@@ -206,7 +204,7 @@ class _OrderDetailsScreen2State extends State<OrderDetailsScreen2> {
                                     height: 14,
                                   ),
                                   SizedBox(width: 5),
-                                  Text('المبلغ المطلوب'),
+                                  Text(AppLocalizations.of(context)!.dueAmount),
                                 ],
                               ),
                             ),
@@ -221,7 +219,6 @@ class _OrderDetailsScreen2State extends State<OrderDetailsScreen2> {
                                   width: 14,
                                   height: 14,
                                 ),
-
                                 SizedBox(width: 5),
                                 Text('12 jod'),
                               ],
@@ -257,13 +254,13 @@ class _OrderDetailsScreen2State extends State<OrderDetailsScreen2> {
               ),
               SizedBox(height: 20),
 
-// Notes section
+              // Notes section
               Container(
                 width: double.infinity,
                 height: 100,
                 color: Colors.grey.shade200,
                 child: Text(
-                  'هنا كافة ملاحظات العميل',
+                  AppLocalizations.of(context)!.customerNotes,
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.grey),
                 ),
@@ -280,9 +277,8 @@ class _OrderDetailsScreen2State extends State<OrderDetailsScreen2> {
                             width: 14,
                             height: 14,
                           ),
-
                           SizedBox(width: 5),
-                          Text('حالة الطلب'),
+                          Text(AppLocalizations.of(context)!.orderStatus),
                         ],
                       ),
                       SizedBox(height: 20,),
@@ -296,18 +292,17 @@ class _OrderDetailsScreen2State extends State<OrderDetailsScreen2> {
                               height: 14,
                             ),
                             SizedBox(width: 5),
-                            Text('العملاء قيد الإنتظار'),
+                            Text(AppLocalizations.of(context)!.waitingClients),
                           ],
                         ),
                       ),
-
                     ],
                   ),
                   Column(
                     children: [
                       CustomButtonHome(
                           onPressed: (){},
-                          title: "قيد العمل",
+                          title: AppLocalizations.of(context)!.inProgress,
                           textColor: ColorManager.textColor),
                       SizedBox(height: 10,),
                       CustomButtonHome(
@@ -319,30 +314,29 @@ class _OrderDetailsScreen2State extends State<OrderDetailsScreen2> {
                 ],
               ),
 
-// Status row
+              // Status row
               SizedBox(height: 20),
 
-// Barcode section
+              // Barcode section
               Container(
                 padding: EdgeInsets.all(16),
                 child: Column(
                   children: [
-                    Text('امسح هذا الرمز!',style: TextStyle(
-                        color: Colors.blue),),
+                    Text(AppLocalizations.of(context)!.scanThisCode, style: TextStyle(color: Colors.blue)),
                     SizedBox(height: 10),
                     Image.asset('assets/image/code.png', height: 80), // Replace with barcode image
                     SizedBox(height: 10),
                     Text(
-                      'الرجاء عدم الإحراج الرجاء تسديد قيمة هذه الفاتورة قبل المغادرة.',
+                      AppLocalizations.of(context)!.pleaseDoNotHesitate,
                       textAlign: TextAlign.center,
                     ),
                     Text(
-                      'شكراً لك',
+                      AppLocalizations.of(context)!.thankYou,
                       textAlign: TextAlign.center,
                     ),
                     SizedBox(height: 10),
                     Text(
-                      'رقم هاتف الشركة',
+                      AppLocalizations.of(context)!.companyPhone,
                       textAlign: TextAlign.center,
                       style: TextStyle(fontWeight: FontWeight.bold),
                     ),
@@ -350,32 +344,20 @@ class _OrderDetailsScreen2State extends State<OrderDetailsScreen2> {
                 ),
               ),
 
-// Buttons at the bottom
+              // Buttons at the bottom
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  Expanded(
-                    child: CustomButtonHome(
-                      cancel: false,
+                  CustomButton(
                       onPressed: () {
+                        print('طباعة');
                       },
-                      title: "طباعة الوصل",
-                      color: ColorManager.textColor,
-                      textColor: ColorManager.white,
-                    ),
-                  ),
-                  SizedBox(width: 20),
-                  Expanded(
-                    child: CustomButtonHome(
+                      title: AppLocalizations.of(context)!.print),
+                  CustomButton(
                       onPressed: () {
                         Navigator.pop(context);
                       },
-                      title: "الصفحة الرئيسية",
-                      cancel: true,
-                      color: ColorManager.white,
-                      textColor: ColorManager.textColor,
-                    ),
-                  ),
+                      title: AppLocalizations.of(context)!.back),
                 ],
               ),
             ],
@@ -385,5 +367,3 @@ class _OrderDetailsScreen2State extends State<OrderDetailsScreen2> {
     );
   }
 }
-
-

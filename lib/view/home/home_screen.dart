@@ -11,6 +11,7 @@ import 'package:skeletonizer/skeletonizer.dart';
 
 import '../garage_settings/garage_settings_screen.dart';
 
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -62,7 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 Row(mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text("Trip Location",
+                    Text(AppLocalizations.of(context)!.tripLocation,
                       style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,
                         color: ColorManager.textColor
                       ),

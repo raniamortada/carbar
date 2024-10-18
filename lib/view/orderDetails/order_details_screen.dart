@@ -2,6 +2,7 @@ import 'package:carbar/utills/colors.dart';
 import 'package:carbar/utills/components.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class OrderDetailsScreen extends StatefulWidget {
   @override
@@ -17,373 +18,252 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              buildHeader(title: "Order Details"),
-              Column(
-//crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Column(crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      SvgPicture.asset(
-                        'assets/SVG/images/order.svg',
-                        width: 50,
-                        height: 30,
-                      ),
-                      Text('اسم المنشأة', style: TextStyle(fontWeight: FontWeight.bold)),
-                    ],
-                  ),
-                  SizedBox(height: 5),
-                  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        children: [
-                          Row(
-                            children: [
-                              SvgPicture.asset(
-                                'assets/SVG/images/customer-headset-help-phone-support (1).svg',
-                                width: 14,
-                                height: 14,
-                              ),
-
-                              SizedBox(width: 5),
-                              Text(' رقم الهاتف المنشاه'),
-                            ],
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 15),
-                            child: Row(
-                              children: [
-                                SvgPicture.asset(
-                                  'assets/SVG/images/edit-write.svg',
-                                  width: 14,
-                                  height: 14,
-                                ),
-                                SizedBox(width: 5),
-                                Text('البريد الإلكتروني'),
-                              ],
-                            ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 37),
-                            child: Row(
-                              children: [
-                                SvgPicture.asset(
-                                  'assets/SVG/images/user-check.svg',
-                                  width: 14,
-                                  height: 14,
-                                ),
-                                SizedBox(width: 5),
-                                Text('اسم العميل'),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      Column(
-                        children: [
-                          Row(
-                            children: [
-                              SvgPicture.asset(
-                                'assets/SVG/images/location pin.svg',
-                                width: 14,
-                                height: 14,
-                              ),
-
-                              SizedBox(width: 5),
-                              Text('الموقع موقع'),
-                            ],
-                          ),
-                          Row(
-                            children: [
-                              SvgPicture.asset(
-                                'assets/SVG/images/time.svg',
-                                width: 14,
-                                height: 14,
-                              ),
-                              SizedBox(width: 5),
-                              Text('الوقت والتاريخ'),
-                            ],
-                          ),
-                          Row(
-                            children: [
-                              SvgPicture.asset(
-                                'assets/SVG/images/customer-headphonessuuport.svg',
-                                width: 14,
-                                height: 14,
-                              ),
-                              SizedBox(width: 5),
-                              Text('رقم هاتف عميل'),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ],
-              ),
+              buildHeader(AppLocalizations.of(context)!.orderDetails),
+              buildCompanyInfoSection(),
               Divider(height: 30),
-
-              Row(
-                children: [
-                  SvgPicture.asset(
-                    'assets/SVG/images/time.svg',
-                    width: 14,
-                    height: 14,
-                  ),
-                  SizedBox(width: 5),
-                  Text('الوقت والتاريخ'),
-                  SizedBox(width: 140,),
-                  SvgPicture.asset(
-                    'assets/SVG/images/time.svg',
-                    width: 14,
-                    height: 14,
-                  ),
-                  SizedBox(width: 5),
-                  Text('الرقم المحاسبي'),
-                ],
-              ),
-              Container(
-                padding: EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.grey.shade300),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        CircleAvatar(
-                          radius: 20,
-                          child: Text('12'),
-                          backgroundColor: Colors.blue,
-                          foregroundColor: Colors.white,
-                        ),
-                        SizedBox(width: 10),
-
-                      ],
-                    ),
-                    SizedBox(height: 5,),
-                    Text("وقت الحجز",style: TextStyle(color: Colors.grey)),
-                    Text('12:12:12 am - 12-12-12 pm'),
-                    SizedBox(height: 15),
-                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Column(
-                          children: [
-                            Row(
-                              children: [
-                                SvgPicture.asset(
-                                  'assets/SVG/images/acoubth.svg',
-                                  width: 14,
-                                  height: 14,
-                                ),
-
-                                SizedBox(width: 5),
-                                Text('الحساب الكلي'),
-                              ],
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.only(left: 20),
-                              child: Row(
-                                children: [
-                                  SvgPicture.asset(
-                                    'assets/SVG/images/discounts.svg',
-                                    width: 14,
-                                    height: 14,
-                                  ),
-                                  SizedBox(width: 5),
-                                  Text('الخصومات'),
-                                ],
-                              ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.only(left: 4),
-                              child: Row(
-                                children: [
-                                  SvgPicture.asset(
-                                    'assets/SVG/images/discounts.svg',
-                                    width: 14,
-                                    height: 14,
-                                  ),
-                                  SizedBox(width: 5),
-                                  Text('المبلغ المطلوب'),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                        Column(
-                          children: [
-                            Row(
-                              children: [
-                                SvgPicture.asset(
-                                  'assets/SVG/images/jod.svg',
-                                  width: 14,
-                                  height: 14,
-                                ),
-
-                                SizedBox(width: 5),
-                                Text('12 jod'),
-                              ],
-                            ),
-                            Row(
-                              children: [
-                                SvgPicture.asset(
-                                  'assets/SVG/images/jod.svg',
-                                  width: 14,
-                                  height: 14,
-                                ),
-                                SizedBox(width: 5),
-                                Text('10 jod'),
-                              ],
-                            ),
-                            Row(
-                              children: [
-                                SvgPicture.asset(
-                                  'assets/SVG/images/jod.svg',
-                                  width: 14,
-                                  height: 14,
-                                ),
-                                SizedBox(width: 5),
-                                Text('2 jod'),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
+              buildTimeAndAccountingRow(),
+              buildBookingDetailsSection(),
               SizedBox(height: 20),
-
-// Notes section
-              Container(
-                width: double.infinity,
-                height: 100,
-                color: Colors.grey.shade200,
-                child: Text(
-                  'هنا كافة ملاحظات العميل',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.grey),
-                ),
-              ),
+              buildNotesSection(),
               SizedBox(height: 20),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Column(
-                    children: [
-                      Row(
-                        children: [
-                          SvgPicture.asset(
-                            'assets/SVG/images/speaker-transmit.svg',
-                            width: 14,
-                            height: 14,
-                          ),
-
-                          SizedBox(width: 5),
-                          Text('حالة الطلب'),
-                        ],
-                      ),
-                      SizedBox(height: 20,),
-                      Padding(
-                        padding: const EdgeInsets.only(left: 20),
-                        child: Row(
-                          children: [
-                            SvgPicture.asset(
-                              'assets/SVG/images/interface-time-clock-square-.svg',
-                              width: 14,
-                              height: 14,
-                            ),
-                            SizedBox(width: 5),
-                            Text('العملاء قيد الإنتظار'),
-                          ],
-                        ),
-                      ),
-
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      CustomButtonHome(
-                          onPressed: (){},
-                          title: "قيد العمل",
-                          textColor: ColorManager.textColor),
-                      SizedBox(height: 10,),
-                      CustomButtonHome(
-                          onPressed: (){},
-                          title: "10 عملاء",
-                          textColor: ColorManager.textColor),
-                    ],
-                  )
-                ],
-              ),
-
-// Status row
+              buildStatusAndButtons(),
               SizedBox(height: 20),
-
-// Barcode section
-              Container(
-                padding: EdgeInsets.all(16),
-                child: Column(
-                  children: [
-                    Text('امسح هذا الرمز!',style: TextStyle(
-                        color: Colors.blue),),
-                    SizedBox(height: 10),
-                    Image.asset('assets/image/code.png', height: 80), // Replace with barcode image
-                    SizedBox(height: 10),
-                    Text(
-                      'الرجاء عدم الإحراج الرجاء تسديد قيمة هذه الفاتورة قبل المغادرة.',
-                      textAlign: TextAlign.center,
-                    ),
-                    Text(
-                      'شكراً لك',
-                      textAlign: TextAlign.center,
-                    ),
-                    SizedBox(height: 10),
-                    Text(
-                      'رقم هاتف الشركة',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                  ],
-                ),
-              ),
-
-// Buttons at the bottom
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Expanded(
-                    child: CustomButtonHome(
-                      cancel: false,
-                      onPressed: () {
-                      },
-                      title: "طباعة الوصل",
-                      color: ColorManager.textColor,
-                      textColor: ColorManager.white,
-                    ),
-                  ),
-                  SizedBox(width: 20),
-                  Expanded(
-                    child: CustomButtonHome(
-                      onPressed: () {
-                        Navigator.pop(context);
-                      },
-                      title: "الصفحة الرئيسية",
-                      cancel: true,
-                      color: ColorManager.white,
-                      textColor: ColorManager.textColor,
-                    ),
-                  ),
-                ],
-              ),
+              buildBarcodeSection(),
+              buildBottomButtons(),
             ],
           ),
         ),
       ),
     );
   }
+
+  Widget buildHeader(String title) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 20),
+      child: Text(
+        title,
+        style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+      ),
+    );
+  }
+
+  Widget buildCompanyInfoSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        SvgPicture.asset(
+          'assets/SVG/images/order.svg',
+          width: 50,
+          height: 30,
+        ),
+        Text(
+          AppLocalizations.of(context)!.companyName, // Example localization key
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        SizedBox(height: 5),
+        buildInfoRow('assets/SVG/images/customer-headset-help-phone-support (1).svg', AppLocalizations.of(context)!.companyPhone),
+        buildInfoRow('assets/SVG/images/edit-write.svg', AppLocalizations.of(context)!.companyEmail),
+        buildInfoRow('assets/SVG/images/user-check.svg', AppLocalizations.of(context)!.clientName),
+        buildInfoRow('assets/SVG/images/location pin.svg', AppLocalizations.of(context)!.location),
+        buildInfoRow('assets/SVG/images/time.svg', AppLocalizations.of(context)!.dateAndTime),
+        buildInfoRow('assets/SVG/images/customer-headphonessuuport.svg', AppLocalizations.of(context)!.clientPhone),
+      ],
+    );
+  }
+
+  Widget buildInfoRow(String svgPath, String label) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Row(
+          children: [
+            SvgPicture.asset(
+              svgPath,
+              width: 14,
+              height: 14,
+            ),
+            SizedBox(width: 5),
+            Text(label),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget buildTimeAndAccountingRow() {
+    return Row(
+      children: [
+        SvgPicture.asset(
+          'assets/SVG/images/time.svg',
+          width: 14,
+          height: 14,
+        ),
+        SizedBox(width: 5),
+        Text(AppLocalizations.of(context)!.dateAndTime),
+        Spacer(),
+        SvgPicture.asset(
+          'assets/SVG/images/time.svg',
+          width: 14,
+          height: 14,
+        ),
+        SizedBox(width: 5),
+        Text(AppLocalizations.of(context)!.accountingNumber),
+      ],
+    );
+  }
+
+  Widget buildBookingDetailsSection() {
+    return Container(
+      padding: EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.grey.shade300),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CircleAvatar(
+                radius: 20,
+                child: Text('12'),
+                backgroundColor: Colors.blue,
+                foregroundColor: Colors.white,
+              ),
+              SizedBox(width: 10),
+            ],
+          ),
+          SizedBox(height: 5),
+          Text(AppLocalizations.of(context)!.bookingTime, style: TextStyle(color: Colors.grey)),
+          Text('12:12:12 am - 12-12-12 pm'),
+          SizedBox(height: 15),
+          buildAccountingDetails(),
+        ],
+      ),
+    );
+  }
+
+  Widget buildAccountingDetails() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Column(
+          children: [
+            buildInfoRow('assets/SVG/images/acoubth.svg', AppLocalizations.of(context)!.totalAccount),
+            buildInfoRow('assets/SVG/images/discounts.svg', AppLocalizations.of(context)!.discounts),
+            buildInfoRow('assets/SVG/images/discounts.svg', AppLocalizations.of(context)!.amountRequired),
+          ],
+        ),
+        Column(
+          children: [
+            buildInfoRow('assets/SVG/images/jod.svg', '12 jod'),
+            buildInfoRow('assets/SVG/images/jod.svg', '10 jod'),
+            buildInfoRow('assets/SVG/images/jod.svg', '2 jod'),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget buildNotesSection() {
+    return Container(
+      width: double.infinity,
+      height: 100,
+      color: Colors.grey.shade200,
+      child: Center(
+        child: Text(
+          AppLocalizations.of(context)!.customerNotes, // Example localization key
+          textAlign: TextAlign.center,
+          style: TextStyle(color: Colors.grey),
+        ),
+      ),
+    );
+  }
+
+  Widget buildStatusAndButtons() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Column(
+          children: [
+            buildInfoRow('assets/SVG/images/speaker-transmit.svg', AppLocalizations.of(context)!.orderStatus),
+            SizedBox(height: 20),
+            buildInfoRow('assets/SVG/images/interface-time-clock-square-.svg', AppLocalizations.of(context)!.waitingClients),
+          ],
+        ),
+        Column(
+          children: [
+            CustomButtonHome(
+              onPressed: () {},
+              title: AppLocalizations.of(context)!.inProgress,
+              textColor: ColorManager.textColor,
+            ),
+            SizedBox(height: 10),
+            CustomButtonHome(
+              onPressed: () {},
+              title: "10 ${AppLocalizations.of(context)!.client}",
+              textColor: ColorManager.textColor,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget buildBarcodeSection() {
+    return Container(
+      padding: EdgeInsets.all(16),
+      child: Column(
+        children: [
+          Text(AppLocalizations.of(context)!.scanThisCode, style: TextStyle(color: Colors.blue)),
+          SizedBox(height: 10),
+          Image.asset('assets/image/code.png', height: 80), // Replace with barcode image
+          SizedBox(height: 10),
+          Text(
+            AppLocalizations.of(context)!.pleaseDoNotEmbarrass,
+            textAlign: TextAlign.center,
+          ),
+          Text(
+            AppLocalizations.of(context)!.thankYou,
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: 10),
+          Text(
+            AppLocalizations.of(context)!.companyPhoneNumber,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget buildBottomButtons() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        Expanded(
+          child: CustomButtonHome(
+            cancel: false,
+            onPressed: () {},
+            title: AppLocalizations.of(context)!.printReceipt,
+            color: ColorManager.textColor,
+            textColor: ColorManager.white,
+          ),
+        ),
+        SizedBox(width: 20),
+        Expanded(
+          child: CustomButtonHome(
+            onPressed: () {
+              Navigator.pop(context);
+            },
+            title: AppLocalizations.of(context)!.homePage,
+            cancel: true,
+            color: ColorManager.white,
+            textColor: ColorManager.textColor,
+          ),
+        ),
+      ],
+    );
+  }
 }
-
-

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class MyBookingScreen extends StatelessWidget {
   @override
@@ -17,7 +17,7 @@ class MyBookingScreen extends StatelessWidget {
         ),
         centerTitle: true,
         title: Text(
-          'My Booking',
+          AppLocalizations.of(context)!.myBooking,
           style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
         ),
       ),
@@ -29,7 +29,7 @@ class MyBookingScreen extends StatelessWidget {
             radius: 40,
             backgroundColor: Colors.blue,
             child: Text(
-              'MY',
+              AppLocalizations.of(context)!.initials,
               style: TextStyle(
                 fontSize: 30,
                 color: Colors.white,
@@ -54,17 +54,17 @@ class MyBookingScreen extends StatelessWidget {
             child: Column(
               children: [
                 BookingItem(
-                  title: 'AMG WORLD',
+                  title: AppLocalizations.of(context)!.amgWorld,
                   date: '22/12/2024',
                   price: '\$22',
                 ),
                 BookingItem(
-                  title: 'Dubai World',
+                  title: AppLocalizations.of(context)!.dubaiWorld,
                   date: '12/12/2024',
                   price: '\$13',
                 ),
                 BookingItem(
-                  title: 'Dubai Travell',
+                  title: AppLocalizations.of(context)!.dubaiTravel,
                   date: '12/12/2023',
                   price: '\$55',
                 ),
