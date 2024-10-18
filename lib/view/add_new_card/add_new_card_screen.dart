@@ -1,6 +1,7 @@
 import 'package:carbar/utills/colors.dart';
 import 'package:carbar/utills/components.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AddNewCardScreen extends StatelessWidget {
   @override
@@ -14,7 +15,7 @@ class AddNewCardScreen extends StatelessWidget {
             Navigator.pop(context);
           },
         ),
-        title: Text('Payment Options'),
+        title: Text(AppLocalizations.of(context)!.paymentOptions),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -22,8 +23,8 @@ class AddNewCardScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Select a date
-              Text('Select a date', style: TextStyle(fontSize: 16)),
+              // اختر تاريخًا
+              Text(AppLocalizations.of(context)!.selectDate, style: TextStyle(fontSize: 16)),
               SizedBox(height: 8),
               TextField(
                 decoration: InputDecoration(
@@ -36,37 +37,35 @@ class AddNewCardScreen extends StatelessWidget {
               ),
               SizedBox(height: 20),
 
-
-              // Order summary section
-              Text('Order Summary', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              // ملخص الطلب
+              Text(AppLocalizations.of(context)!.orderSummary, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               buildOrderSummary(),
-
               SizedBox(height: 10),
 
-              // Add New Card Section
-              Text('Add New Card', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+              // أضف بطاقة جديدة
+              Text(AppLocalizations.of(context)!.addNewCard, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
               SizedBox(height: 20),
 
-              // Card Number
-              Text('Card Number'),
+              // رقم البطاقة
+              Text(AppLocalizations.of(context)!.cardNumber),
               SizedBox(height: 8),
               TextField(
                 decoration: InputDecoration(
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  hintText: 'Enter 12 digit card number'
+                  hintText: 'أدخل رقم البطاقة المكون من 12 رقمًا',
                 ),
                 keyboardType: TextInputType.number,
               ),
               SizedBox(height: 20),
+
               Row(
                 children: [
                   Expanded(
                     child: Column(
-                      //crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Valid Thru'),
+                        Text(AppLocalizations.of(context)!.validThru),
                         SizedBox(height: 8),
                         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -77,7 +76,7 @@ class AddNewCardScreen extends StatelessWidget {
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                 ),
-                                hint: Text('Month'),
+                                hint: Text(AppLocalizations.of(context)!.month),
                                 items: List.generate(12, (index) {
                                   return DropdownMenuItem(
                                     child: Text('${index + 1}'),
@@ -95,7 +94,7 @@ class AddNewCardScreen extends StatelessWidget {
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                 ),
-                                hint: Text('Year'),
+                                hint: Text(AppLocalizations.of(context)!.year),
                                 items: List.generate(10, (index) {
                                   return DropdownMenuItem(
                                     child: Text('${2024 + index}'),
@@ -115,7 +114,7 @@ class AddNewCardScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('CVV'),
+                        Text(AppLocalizations.of(context)!.cvv),
                         SizedBox(height: 8),
                         TextField(
                           decoration: InputDecoration(
@@ -135,25 +134,26 @@ class AddNewCardScreen extends StatelessWidget {
               ),
               SizedBox(height: 20),
 
-              // Card Holder's Name
-              Text('Card Holder’s Name'),
+              // اسم حامل البطاقة
+              Text(AppLocalizations.of(context)!.cardHolderName),
               SizedBox(height: 8),
               TextField(
                 decoration: InputDecoration(
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  hintText: 'Name on Card',
+                  hintText: 'الاسم على البطاقة',
                 ),
               ),
               SizedBox(height: 40),
 
               SizedBox(
                 width: double.infinity,
-                child:    buildCustomButton(
-                    text: "Save card and Proceed",
-                    backgroundColor: ColorManager.blue,
-                    onPressed: (){})
+                child: buildCustomButton(
+                  text: AppLocalizations.of(context)!.saveAndProceed,
+                  backgroundColor: ColorManager.blue,
+                  onPressed: () {},
+                ),
               ),
             ],
           ),
@@ -162,5 +162,3 @@ class AddNewCardScreen extends StatelessWidget {
     );
   }
 }
-
-

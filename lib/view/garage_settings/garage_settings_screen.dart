@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:image_picker/image_picker.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 class GarageSettingsScreen extends StatefulWidget {
   @override
   State<GarageSettingsScreen> createState() => _GarageSettingsScreenState();
@@ -71,7 +71,7 @@ class _GarageSettingsScreenState extends State<GarageSettingsScreen> {
         }else{
          return Scaffold(
             appBar: AppBar(
-              title: Text('إعدادات شكل الكراج', style: TextStyle(
+              title: Text(AppLocalizations.of(context)!.garageShapeSettings, style: TextStyle(
                   color: ColorManager.textColor,
                   fontWeight: FontWeight.bold
               )),
@@ -153,7 +153,7 @@ class _GarageSettingsScreenState extends State<GarageSettingsScreen> {
                                 garage_shape: (selectedImage != null) ? [selectedImage!]: null,
                             );
                           },
-                          title: "Save",
+                          title: AppLocalizations.of(context)!.save,
                           cancel: false,
                           textColor: ColorManager.white,
                         ),
@@ -166,7 +166,7 @@ class _GarageSettingsScreenState extends State<GarageSettingsScreen> {
                           onPressed: () {
                             Navigator.pop(context);
                           },
-                          title: "Cancel",
+                          title: AppLocalizations.of(context)!.cancel,
                           cancel: true,
                           textColor: ColorManager.textColor,
                         ),
