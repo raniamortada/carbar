@@ -470,6 +470,7 @@ class CustomButton extends StatelessWidget {
   final VoidCallback onPressed;
   final String title;
 
+
   const CustomButton({
     required this.onPressed,
     required this.title,

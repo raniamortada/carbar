@@ -53,7 +53,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             ),
             SizedBox(height: 16),
             Text(
-              'Ryo alif ramadhan', // يمكن أيضًا ترجمة هذا النص إذا كان مدعومًا في ملفات الترجمة
+              'Ryo alif ramadhan',
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -61,7 +61,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             ),
             SizedBox(height: 4),
             Text(
-              'mail@mail.com', // يمكن أيضًا ترجمة هذا النص إذا كان مدعومًا في ملفات الترجمة
+              'mail@mail.com',
               style: TextStyle(
                 fontSize: 16,
                 color: Colors.grey[600],

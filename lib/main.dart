@@ -17,6 +17,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'shared/local/cach_helper.dart';
 import 'shared/remote/dio.dart';
 import 'view/add_new_card/add_new_card_screen.dart';
+import 'view/auth2/forgot_password2.dart';
 import 'view/edit_profile/edit_profile_screen.dart';
 import 'view/my_booking/my_booking_screen.dart';
 import 'view/orderDetails/order_details_screen.dart';
@@ -78,7 +79,7 @@ class MyApp extends StatelessWidget {
               supportedLocales: AppLocalizations.supportedLocales,
               locale: state.locale,
               debugShowCheckedModeBanner: false,
-              home: SendMessageScreen()
+              home: ForgotPassword2()
               //(CacheHelper.getString('token')!= '') ? const HomeScreen() : const LoginScreen(),
             );
           }

@@ -599,6 +599,7 @@
   "close": "Close",
   "my": "MY",
   "showPaymentDetails": "Show Payment Details",
-  "referenceNum": "Reference Num"
+  "referenceNum": "Reference Num",
+  "send": "send"
 
 }
