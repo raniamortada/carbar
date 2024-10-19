@@ -1,7 +1,7 @@
 import 'package:carbar/utills/colors.dart';
 import 'package:carbar/utills/components.dart';
 import 'package:flutter/material.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class PaymentDoneShowScreen extends StatelessWidget {
   @override
@@ -9,7 +9,7 @@ class PaymentDoneShowScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: Text('Payment Details'),
+        title: Text(AppLocalizations.of(context)!.paymentDetails),
         leading: IconButton(
           icon: Icon(Icons.close),
           onPressed: () => Navigator.pop(context),
@@ -46,41 +46,68 @@ class PaymentDoneShowScreen extends StatelessWidget {
               ),
               SizedBox(height: 20),
               Center(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.center,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Text(
-                      'Payment Total',
+                      AppLocalizations.of(context)!.paymentTotal,
                       style: TextStyle(color: Colors.grey),
                     ),
                     Text(
                       '\$12.00',
-                      style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                          fontSize: 24, fontWeight: FontWeight.bold),
                     ),
                   ],
                 ),
               ),
               Divider(),
-              buildDetailRow('Date', '12 / 12 / 2021'),
-              buildDetailRow('Details', 'car washing'),
-              buildDetailRow('Reference num', 'A06453826151'),
-              buildDetailRow('Account', 'Mike Wazowsky'),
+              buildDetailRow(
+                AppLocalizations.of(context)!.date,
+                '12 / 12 / 2021',
+              ),
+              buildDetailRow(
+                AppLocalizations.of(context)!.details,
+                'car washing',
+              ),
+              buildDetailRow(
+                AppLocalizations.of(context)!.referenceNumber,
+                'A06453826151',
+              ),
+              buildDetailRow(
+                AppLocalizations.of(context)!.account,
+                'Mike Wazowsky',
+              ),
               Divider(),
-              buildDetailRow('Total Payment', '\$11.00'),
-              buildDetailRow('Discount', '\$1.00'),
+              buildDetailRow(
+                AppLocalizations.of(context)!.totalPayment,
+                '\$11.00',
+              ),
+              buildDetailRow(
+                AppLocalizations.of(context)!.discount,
+                '\$1.00',
+              ),
               SizedBox(height: 10),
               Text(
-                'Total',
+                AppLocalizations.of(context)!.total,
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               Text(
                 '\$10.00',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.blue),
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.blue,
+                ),
               ),
               Spacer(),
               buildCustomButton(
-                  text: "Back to Homepage",
-                  backgroundColor: ColorManager.blue,
-                  onPressed: (){})
+                text: AppLocalizations.of(context)!.backToHomepage,
+                backgroundColor: ColorManager.blue,
+                onPressed: () {
+                  // Navigate to homepage or desired action
+                },
+              ),
             ],
           ),
         ),
