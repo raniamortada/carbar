@@ -13,4 +13,5 @@ class ColorManager {
   static Color red =const Color(0xFFFF2828);
   static Color orang =const Color(0xFFFAB639);
 
+
 }

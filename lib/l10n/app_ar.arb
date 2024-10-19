@@ -567,5 +567,6 @@
   "close": "إغلاق",
   "my": "انا",
   "showPaymentDetails": "إظهار تفاصيل الدفع",
-  "referenceNum": "رقم المرجع"
+  "referenceNum": "رقم المرجع",
+  "send": "يرسل"
 }
