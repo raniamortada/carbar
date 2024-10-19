@@ -3,6 +3,7 @@ import 'package:carbar/utills/components.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class PaymentOptionsScreen extends StatefulWidget {
   @override
@@ -41,9 +42,12 @@ class _PaymentOptionsScreenState extends State<PaymentOptionsScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: Icon(Icons.arrow_back),
-        title: Text('Payment Options',style: TextStyle(
-          fontWeight: FontWeight.bold,
-        ),),
+        title: Text(
+          AppLocalizations.of(context)!.paymentOptions,
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         backgroundColor: Colors.white,
         elevation: 0,
         foregroundColor: Colors.black,
@@ -54,7 +58,7 @@ class _PaymentOptionsScreenState extends State<PaymentOptionsScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'your booking date',
+              AppLocalizations.of(context)!.yourBookingDate,
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 10),
@@ -68,13 +72,12 @@ class _PaymentOptionsScreenState extends State<PaymentOptionsScreen> {
                 ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
-
                 ),
               ),
             ),
             SizedBox(height: 20),
             Text(
-              'your booking details',
+              AppLocalizations.of(context)!.yourBookingDetails,
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 10),
@@ -86,14 +89,14 @@ class _PaymentOptionsScreenState extends State<PaymentOptionsScreen> {
             _buildCouponSection(),
             SizedBox(height: 20),
             Text(
-              'Description',
+              AppLocalizations.of(context)!.description,
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 10),
             TextField(
               controller: _descriptionController,
               decoration: InputDecoration(
-                hintText: 'Please insert all notes',
+                hintText: AppLocalizations.of(context)!.insertAllNotes,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -124,7 +127,7 @@ class _PaymentOptionsScreenState extends State<PaymentOptionsScreen> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          'Total Amount',
+          AppLocalizations.of(context)!.totalAmount,
           style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
         ),
         Text(
@@ -161,7 +164,7 @@ class _PaymentOptionsScreenState extends State<PaymentOptionsScreen> {
               children: [
                 SvgPicture.asset('assets/icons/coupon.svg', width: 24, height: 24),
                 SizedBox(width: 10),
-                Text('You Have Coupon!', style: TextStyle(fontSize: 16)),
+                Text(AppLocalizations.of(context)!.youHaveCoupon, style: TextStyle(fontSize: 16)),
                 Spacer(),
                 Icon(Icons.arrow_forward_ios),
               ],
@@ -172,7 +175,7 @@ class _PaymentOptionsScreenState extends State<PaymentOptionsScreen> {
         TextField(
           controller: _couponController,
           decoration: InputDecoration(
-            hintText: 'Your Coupon!',
+            hintText: AppLocalizations.of(context)!.yourCoupon,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
             ),
@@ -194,19 +197,21 @@ class _PaymentOptionsScreenState extends State<PaymentOptionsScreen> {
           ],
         ),
         ElevatedButton(
-            onPressed: () {
-              // Handle next payment action
-            },
-            child: Text('Next payment',style: TextStyle(color: ColorManager.white,)),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.blue,
-              padding: EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ))
-
-
+          onPressed: () {
+            // Handle next payment action
+          },
+          child: Text(
+            AppLocalizations.of(context)!.nextPayment,
+            style: TextStyle(color: ColorManager.white),
+          ),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.blue,
+            padding: EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+          ),
+        ),
       ],
     );
   }

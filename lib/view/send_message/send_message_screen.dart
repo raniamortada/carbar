@@ -1,7 +1,7 @@
 import 'package:carbar/utills/colors.dart';
 import 'package:carbar/utills/components.dart';
 import 'package:flutter/material.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SendMessageScreen extends StatefulWidget {
   @override
@@ -9,7 +9,33 @@ class SendMessageScreen extends StatefulWidget {
 }
 
 class _SendMessageScreenState extends State<SendMessageScreen> {
-  final TextEditingController companyNameController = TextEditingController();
+  final TextEditingController fullNameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController messageController = TextEditingController();
+
+  @override
+  void dispose() {
+    // Dispose controllers to free resources
+    fullNameController.dispose();
+    emailController.dispose();
+    messageController.dispose();
+    super.dispose();
+  }
+
+  void _sendMessage() {
+    // Implement your sending message logic here
+    String fullName = fullNameController.text;
+    String email = emailController.text;
+    String message = messageController.text;
+
+    // Add your send logic (e.g., API call)
+
+    // Clear fields after sending
+    fullNameController.clear();
+    emailController.clear();
+    messageController.clear();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -21,11 +47,12 @@ class _SendMessageScreenState extends State<SendMessageScreen> {
           icon: Icon(Icons.close, color: Colors.black),
           onPressed: () {
             // Close button functionality
+            Navigator.of(context).pop();
           },
         ),
         centerTitle: true,
         title: Text(
-          'Send Message',
+          AppLocalizations.of(context)!.sendMessage, // Localized string
           style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
         ),
       ),
@@ -39,7 +66,7 @@ class _SendMessageScreenState extends State<SendMessageScreen> {
               radius: 40,
               backgroundColor: Colors.blue,
               child: Text(
-                'MY',
+                AppLocalizations.of(context)!.my,
                 style: TextStyle(
                   fontSize: 30,
                   color: Colors.white,
@@ -48,20 +75,18 @@ class _SendMessageScreenState extends State<SendMessageScreen> {
               ),
             ),
             SizedBox(height: 50),
-            buildTextField("Full Name", companyNameController),
-            buildTextField("Your Email", companyNameController),
-            buildTextFieldMaxlin("Your Message...", companyNameController),
+            buildTextField(AppLocalizations.of(context)!.fullName, fullNameController),
+            buildTextField(AppLocalizations.of(context)!.yourEmail, emailController),
+            buildTextFieldMaxlin(AppLocalizations.of(context)!.yourMessage, messageController),
             Spacer(),
             buildCustomButton(
-                text: "Send Message",
-                backgroundColor: ColorManager.blue,
-                onPressed: (){})
-
+              text: AppLocalizations.of(context)!.sendMessage,
+              backgroundColor: ColorManager.blue,
+              onPressed: _sendMessage,
+            ),
           ],
         ),
       ),
     );
   }
 }
-
-

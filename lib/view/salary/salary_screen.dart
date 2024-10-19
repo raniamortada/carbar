@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 class SalaryScreen extends StatefulWidget {
 
   @override
@@ -81,7 +81,7 @@ class _SalaryScreenState extends State<SalaryScreen> {
                       padding: EdgeInsets.all(16.0),
                       child: Column(
                         children: [
-                          buildHeader(title: "إضافة عميل جديد"),
+                          buildHeader(title:AppLocalizations.of(context)!.addNewClient),
                           SizedBox(
                             height: 40,
                           ),
@@ -97,7 +97,7 @@ class _SalaryScreenState extends State<SalaryScreen> {
                                             selectEmployee = value;
                                           });
                                         },
-                                        hint: "Employee Name",
+                                        hint: AppLocalizations.of(context)!.employeeNam,
                                         item: EmployeeCubit.get(context).allEmployees
                                             .map((value) {
                                           return DropdownMenuItem(
@@ -116,8 +116,8 @@ class _SalaryScreenState extends State<SalaryScreen> {
                                   },
                                 ),
                                 SizedBox(height: 12,),
-                                buildTextField("Count Days Working", countDayWorkingController),
-                                buildTextField("Amount Day", amountDayController,
+                                buildTextField(AppLocalizations.of(context)!.countDayWorking, countDayWorkingController),
+                                buildTextField(AppLocalizations.of(context)!.amountDay, amountDayController,
                                 onChange: (String? value){
                                   setState(() {
                                   });
@@ -133,9 +133,9 @@ class _SalaryScreenState extends State<SalaryScreen> {
                                   });
                                 }
                                 ),
-                                buildTextField("Total Discount Amount", totalDiscountAmountController),
-                                buildTextField("Total Amount Incentives", totalAmountIncentivesController),
-                                buildTextField("Social Security Amount", socialSecurityAmountController,
+                                buildTextField(AppLocalizations.of(context)!.totalDiscountAmount, totalDiscountAmountController),
+                                buildTextField(AppLocalizations.of(context)!.totalAmountIncentives, totalAmountIncentivesController),
+                                buildTextField(AppLocalizations.of(context)!.socialSecurityAmount, socialSecurityAmountController,
                                 onChange: (String? value){
                                   setState(() {
                                     totalAmountController.text = "${int.parse(countDayWorkingController.text) * int.parse(amountDayController.text)}";
@@ -152,7 +152,7 @@ class _SalaryScreenState extends State<SalaryScreen> {
 
                                     });
                                 }),
-                                buildTextField("Amount Paid", amountPaidController,
+                                buildTextField(AppLocalizations.of(context)!.amountPaid, amountPaidController,
                                 onChange: (String? value){
                                   setState(() {
                                     amountDueController.text = "${int.parse(totalAmountController.text) - (int.parse(totalDiscountAmountController.text) + int.parse(totalAmountIncentivesController.text) - int.parse(socialSecurityAmountController.text))}";
@@ -170,8 +170,7 @@ class _SalaryScreenState extends State<SalaryScreen> {
                                 Center(
                                   child: Column(
                                     children: [
-                                      Text(
-                                        "إضافة كافة الملاحظات",
+                                      Text(AppLocalizations.of(context)!.addAllNotes,
                                         style: TextStyle(
                                           fontWeight: FontWeight.bold,
                                           fontSize: 16,
@@ -181,7 +180,8 @@ class _SalaryScreenState extends State<SalaryScreen> {
                                     ],
                                   ),
                                 ),
-                                buildTextFieldMaxlin("إضافة مرفقات", descriptionController),
+                                buildTextFieldMaxlin(AppLocalizations.of(context)!.addAttachment,
+                                    descriptionController),
                                 SizedBox(height: 10),
                                 ButtonId(onPressed: ()async{
                                   await getImage(
@@ -190,7 +190,7 @@ class _SalaryScreenState extends State<SalaryScreen> {
                                       list2: listXAttachmentImage,
                                       one: false,
                                       list: listAttachmentImage);
-                                }, title: "Add Attachment"),
+                                }, title: AppLocalizations.of(context)!.addAttachment),
                                 SizedBox(height: 20,),
                                 GridView.builder(
                                   physics: const NeverScrollableScrollPhysics(),
@@ -241,7 +241,7 @@ class _SalaryScreenState extends State<SalaryScreen> {
                                         onPressed: () {
                                           Navigator.pop(context);
                                         },
-                                        title: "Cancel",
+                                        title: AppLocalizations.of(context)!.cancel,
                                         cancel: true,
                                         textColor: ColorManager.textColor,
                                       ),

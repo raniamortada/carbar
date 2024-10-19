@@ -1,6 +1,7 @@
 import 'package:carbar/utills/components.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class PaymentDetailsScreen extends StatelessWidget {
   @override
@@ -13,7 +14,7 @@ class PaymentDetailsScreen extends StatelessWidget {
             Navigator.pop(context);
           },
         ),
-        title: Text('Payment Details'),
+        title: Text(AppLocalizations.of(context)!.paymentDetails),
         backgroundColor: Colors.white,
         elevation: 0,
         iconTheme: IconThemeData(color: Colors.black),
@@ -25,7 +26,7 @@ class PaymentDetailsScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Your date booking',
+              AppLocalizations.of(context)!.yourDateBooking,
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
             ),
             SizedBox(height: 8),
@@ -47,7 +48,7 @@ class PaymentDetailsScreen extends StatelessWidget {
             buildOrderSummary(),
             SizedBox(height: 16),
             Text(
-              'Credit & Debit Cards',
+              AppLocalizations.of(context)!.creditDebitCards,
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
             ),
             SizedBox(height: 8),

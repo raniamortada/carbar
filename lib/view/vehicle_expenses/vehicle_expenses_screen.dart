@@ -74,9 +74,9 @@ class _VehicleExpensesScreenState extends State<VehicleExpensesScreen> {
                     ),
                     buildTextFieldMaxlin(AppLocalizations.of(context)!.description, descriptionController),
                     ButtonId(onPressed: () {
-                      // Handle the button press for adding ID photo
+
                     }, title: AppLocalizations.of(context)!.addIDPhoto),
-                   // buildCustomContainer() // Ensure this method is implemented properly
+
                   ],
                 ),
               ),

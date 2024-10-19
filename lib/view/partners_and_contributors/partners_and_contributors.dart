@@ -147,15 +147,13 @@ class _PartnersAndContributorsState extends State<PartnersAndContributors> {
                                           child: RichText(
                                             textAlign: TextAlign.center,
                                             text: TextSpan(
-                                              text:
-                                              "Drop Your Image\n"
-                                                  "orSelect",
+                                              text:"${AppLocalizations.of(context)!.dropYourImage}\n${AppLocalizations.of(context)!.orSelect}",
                                               style: TextStyle(
                                                   color: Colors.grey,
                                                   fontSize: 10),
                                               children: <TextSpan>[
                                                 TextSpan(
-                                                  text: "Click To Browser",
+                                                  text:AppLocalizations.of(context)!.clickToBrowse,
                                                   style: TextStyle(
                                                       color:
                                                       ColorManager.textColor,
@@ -256,8 +254,7 @@ class _PartnersAndContributorsState extends State<PartnersAndContributors> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
-                    Text(
-                      "selectPhoto",
+                    Text(AppLocalizations.of(context)!.selectPhoto,
                       style: TextStyle(
                           fontSize: 20, color: ColorManager.textColor),
                     ),
@@ -294,8 +291,7 @@ class _PartnersAndContributorsState extends State<PartnersAndContributors> {
                                 ),
                               ),
                             ),
-                            Text(
-                              "gallery",
+                            Text(AppLocalizations.of(context)!.gallery,
                               style: TextStyle(
                                   fontSize: 18, color: ColorManager.textColor),
                             ),
@@ -330,7 +326,7 @@ class _PartnersAndContributorsState extends State<PartnersAndContributors> {
                               ),
                             ),
                             Text(
-                              "camera",
+                              AppLocalizations.of(context)!.camera,
                               style: TextStyle(fontSize: 18),
                             ),
                           ],

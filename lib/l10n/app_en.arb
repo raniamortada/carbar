@@ -567,10 +567,38 @@
   "workingClients": "Working Clients",
   "mainPage": "Main Page",
   "pleaseDoNotEmbarrass": "please Do Not Embarrass",
-  "amountRequired": "Amount Required"
-
-
-
-
+  "amountRequired": "Amount Required",
+  "yourDateBooking": "Your date booking",
+  "creditDebitCards": "Credit & Debit Cards",
+  "paymentDetails": "Payment Details",
+  "paymentTotal": "Payment Total",
+  "details": "Details",
+  "referenceNumber": "Reference Number",
+  "totalPayment": "Total Payment",
+  "backToHomepage": "Back to Homepage",
+  "yourBookingDate": "Your Booking Date",
+  "yourBookingDetails": "Your Booking Details",
+  "insertAllNotes": "Please insert all notes",
+  "totalAmount": "Total Amount",
+  "youHaveCoupon": "You Have Coupon!",
+  "yourCoupon": "Your Coupon!",
+  "nextPayment": "Next Payment",
+  "profile": "Profile",
+  "edit": "Edit",
+  "about": "About",
+  "deleteAccount": "Delete Account",
+  "employeeNam": "Employee Name",
+  "countDayWorking": "Count of Working Days",
+  "amountDay": "Amount Per Day",
+  "totalDiscountAmount": "Total Discount Amount",
+  "totalAmountIncentives": "Total Amount of Incentives",
+  "socialSecurityAmount": "Social Security Amount",
+  "sendMessage": "Send Message",
+  "yourEmail": "Your Email",
+  "yourMessage": "Your Message...",
+  "close": "Close",
+  "my": "MY",
+  "showPaymentDetails": "Show Payment Details",
+  "referenceNum": "Reference Num"
 
 }
