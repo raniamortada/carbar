@@ -79,7 +79,7 @@ class MyApp extends StatelessWidget {
               supportedLocales: AppLocalizations.supportedLocales,
               locale: state.locale,
               debugShowCheckedModeBanner: false,
-              home: ForgotPassword2()
+              home: HomeScreen()
               //(CacheHelper.getString('token')!= '') ? const HomeScreen() : const LoginScreen(),
             );
           }

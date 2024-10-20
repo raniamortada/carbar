@@ -99,7 +99,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         text: AppLocalizations.of(context)!.search,
                         onTap: () {
                           Navigator.of(context).push(MaterialPageRoute(
-                              builder: (_) => GarageSettingsScreen()));
+                              builder: (_) => Scaffold()));
                         },
                       ),
                       BuildAdministrativeList(
@@ -154,6 +154,86 @@ class _HomeScreenState extends State<HomeScreen> {
                           // Navigator.of(context).push(MaterialPageRoute(
                           //     builder: (_) =>
                           //         SearchScreen(direction: 'اضافة دفعه')));
+                        },
+                      ),
+                      BuildAdministrativeList(
+                        image: "assets/SVG/images/salary.svg",
+                        text:
+                        AppLocalizations.of(context)!.administrativeExpenses,
+                        onTap: () {
+                          // Navigator.of(context).push(MaterialPageRoute(
+                          //     builder: (_) => SearchScreen(
+                          //         direction: 'المصاريف الإدارية')));
+                        },
+                      ),
+                      BuildAdministrativeList(
+                        image: "assets/SVG/images/salary.svg",
+                        text:
+                        AppLocalizations.of(context)!.administrativeExpenses,
+                        onTap: () {
+                          // Navigator.of(context).push(MaterialPageRoute(
+                          //     builder: (_) => SearchScreen(
+                          //         direction: 'المصاريف الإدارية')));
+                        },
+                      ),
+                      BuildAdministrativeList(
+                        image: "assets/SVG/images/salary.svg",
+                        text:
+                        AppLocalizations.of(context)!.administrativeExpenses,
+                        onTap: () {
+                          // Navigator.of(context).push(MaterialPageRoute(
+                          //     builder: (_) => SearchScreen(
+                          //         direction: 'المصاريف الإدارية')));
+                        },
+                      ),
+                      BuildAdministrativeList(
+                        image: "assets/SVG/images/salary.svg",
+                        text:
+                        AppLocalizations.of(context)!.administrativeExpenses,
+                        onTap: () {
+                          // Navigator.of(context).push(MaterialPageRoute(
+                          //     builder: (_) => SearchScreen(
+                          //         direction: 'المصاريف الإدارية')));
+                        },
+                      ),
+                      BuildAdministrativeList(
+                        image: "assets/SVG/images/salary.svg",
+                        text:
+                        AppLocalizations.of(context)!.administrativeExpenses,
+                        onTap: () {
+                          // Navigator.of(context).push(MaterialPageRoute(
+                          //     builder: (_) => SearchScreen(
+                          //         direction: 'المصاريف الإدارية')));
+                        },
+                      ),
+                      BuildAdministrativeList(
+                        image: "assets/SVG/images/salary.svg",
+                        text:
+                        AppLocalizations.of(context)!.administrativeExpenses,
+                        onTap: () {
+                          // Navigator.of(context).push(MaterialPageRoute(
+                          //     builder: (_) => SearchScreen(
+                          //         direction: 'المصاريف الإدارية')));
+                        },
+                      ),
+                      BuildAdministrativeList(
+                        image: "assets/SVG/images/salary.svg",
+                        text:
+                        AppLocalizations.of(context)!.administrativeExpenses,
+                        onTap: () {
+                          // Navigator.of(context).push(MaterialPageRoute(
+                          //     builder: (_) => SearchScreen(
+                          //         direction: 'المصاريف الإدارية')));
+                        },
+                      ),
+                      BuildAdministrativeList(
+                        image: "assets/SVG/images/salary.svg",
+                        text:
+                        AppLocalizations.of(context)!.administrativeExpenses,
+                        onTap: () {
+                          // Navigator.of(context).push(MaterialPageRoute(
+                          //     builder: (_) => SearchScreen(
+                          //         direction: 'المصاريف الإدارية')));
                         },
                       ),
                       BuildAdministrativeList(
