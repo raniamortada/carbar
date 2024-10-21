@@ -596,5 +596,20 @@
   "showPaymentDetails": "Show Payment Details",
   "referenceNum": "Reference Num",
   "send": "send",
-  "bookGarage": "Book a garage"
+  "bookGarage": "Book a garage",
+  "usdAmount": "00.00 USD",
+  "hello": "Hello",
+  "belal": "Belal",
+  "locationDetail": "Desa Cibedug - Kec. Ciawi - Kab. Bogor",
+  "garageReservation": "Garage Reservation",
+  "chargingStationReservation": "Charging Station Reservation",
+  "maintenanceCenterReservation": "Maintenance Center Reservation",
+  "issueInvoice": "Issue Invoice",
+  "newClient": "New Client",
+  "garageSettings": "Garage Settings",
+  "addEmployee": "Add Employee",
+  "createNewCompany": "Create New Company",
+  "defineExpenses": "Define Expenses",
+  "customerAccounting": "Customer Accounting",
+  "nameOnCard": "Name On Card"
 }

@@ -562,5 +562,21 @@
   "my": "انا",
   "showPaymentDetails": "إظهار تفاصيل الدفع",
   "referenceNum": "رقم المرجع",
-  "send": "يرسل"
+  "send": "يرسل",
+  "usdAmount": "٠٠,٠٠ دولار",
+  "hello": "مرحباً",
+  "belal": "بلال",
+  "locationDetail": "Desa Cibedug - Kec. Ciawi - Kab. Bogor",
+  "garageReservation": "حجز كراج",
+  "chargingStationReservation": "حجز نقطة شحن",
+  "maintenanceCenterReservation": "حجز مركز صيانة",
+  "issueInvoice": "إصدار فيشة",
+  "newClient": "عميل جديد",
+  "garageSettings": "إعدادات شكل الكراج",
+  "numberOfCars": "عدد السيارات",
+  "addEmployee": "إضافة موظف",
+  "createNewCompany": "إنشاء شركة جديدة",
+  "defineExpenses": "تعريف المصاريف",
+  "customerAccounting": "محاسبة العملاء",
+  "nameOnCard": "الاسم على البطاقة"
 }

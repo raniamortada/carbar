@@ -105,141 +105,144 @@ class _HomeScreenState extends State<HomeScreen> {
                         image: "assets/SVG/images/search.svg",
                         text: AppLocalizations.of(context)!.search,
                         onTap: () {
-                          Navigator.of(context).push(MaterialPageRoute(
-                              builder: (_) => Scaffold()));
+                          Navigator.of(context).push(
+                              MaterialPageRoute(builder: (_) => Scaffold())
+                          );
                         },
                       ),
                       BuildAdministrativeList(
                         image: "assets/SVG/images/user-add.svg",
-                        text: "حجز كراج",
+                        text: AppLocalizations.of(context)!.garageReservation,
                         onTap: () {
-                          Navigator.of(context).push(MaterialPageRoute(
-                              builder: (_) =>
-                                  DefinitionOfExpensesScreen()));
+                          Navigator.of(context).push(
+                              MaterialPageRoute(builder: (_) => DefinitionOfExpensesScreen())
+                          );
                         },
                       ),
                       BuildAdministrativeList(
                         image: "assets/SVG/images/new_case.svg",
-                        text: "حجز نقطة شحن",
+                        text: AppLocalizations.of(context)!.chargingStationReservation,
                         onTap: () {
-                          Navigator.of(context).push(MaterialPageRoute(
-                              builder: (_) =>
-                                  NumberOfCarsScreen()));
+                          Navigator.of(context).push(
+                              MaterialPageRoute(builder: (_) => NumberOfCarsScreen())
+                          );
                         },
                       ),
                       BuildAdministrativeList(
                         image: "assets/SVG/images/sessions.svg",
-                        text: "حجز مركز صيانة",
+                        text: AppLocalizations.of(context)!.maintenanceCenterReservation,
                         onTap: () {
-                          Navigator.of(context).push(MaterialPageRoute(
-                              builder: (_) =>
-                                  OrderDetailsScreen()));
+                          Navigator.of(context).push(
+                              MaterialPageRoute(builder: (_) => OrderDetailsScreen())
+                          );
                         },
                       ),
                       BuildAdministrativeList(
                         image: "assets/SVG/images/compaines.svg",
-                        text: "اصدار فيشة",
+                        text: AppLocalizations.of(context)!.issueInvoice,
                         onTap: () {
-                          Navigator.of(context).push(MaterialPageRoute(
-                              builder: (_) =>
-                              IssuanceScreen()));
+                          Navigator.of(context).push(
+                              MaterialPageRoute(builder: (_) => IssuanceScreen())
+                          );
                         },
                       ),
                       BuildAdministrativeList(
                         image: "assets/SVG/images/addcaza.svg",
-                        text: "عميل جديد",
+                        text: AppLocalizations.of(context)!.newClient,
                         onTap: () {
-                          Navigator.of(context).push(MaterialPageRoute(
-                              builder: (_) =>
-                                  NewClientScreen()));
+                          Navigator.of(context).push(
+                              MaterialPageRoute(builder: (_) => NewClientScreen())
+                          );
                         },
                       ),
                       BuildAdministrativeList(
                         image: "assets/SVG/images/payments.svg",
-                        text: "اعدادات شكل الكراج",
+                        text: AppLocalizations.of(context)!.garageSettings,
                         onTap: () {
-                          Navigator.of(context).push(MaterialPageRoute(
-                              builder: (_) =>
-                              GarageSettingsScreen()));
+                          Navigator.of(context).push(
+                              MaterialPageRoute(builder: (_) => GarageSettingsScreen())
+                          );
                         },
                       ),
                       BuildAdministrativeList(
                         image: "assets/SVG/images/salary.svg",
-                        text: "عدد السيارات",
+                        text: AppLocalizations.of(context)!.numberOfCars,
                         onTap: () {
-                          Navigator.of(context).push(MaterialPageRoute(
-                              builder: (_) => NumberOfCarsScreen()));
+                          Navigator.of(context).push(
+                              MaterialPageRoute(builder: (_) => NumberOfCarsScreen())
+                          );
                         },
                       ),
                       BuildAdministrativeList(
                         image: "assets/SVG/images/salary.svg",
-                        text:
-                        "اضافة موظف",
+                        text: AppLocalizations.of(context)!.addEmployee,
                         onTap: () {
-                          Navigator.of(context).push(MaterialPageRoute(
-                              builder: (_) => EmployeeScreen()));
+                          Navigator.of(context).push(
+                              MaterialPageRoute(builder: (_) => EmployeeScreen())
+                          );
                         },
                       ),
                       BuildAdministrativeList(
                         image: "assets/SVG/images/salary.svg",
-                        text:
-                        "انشاء راتب",
+                        text: AppLocalizations.of(context)!.createSalary,
                         onTap: () {
-                          Navigator.of(context).push(MaterialPageRoute(
-                              builder: (_) => SalaryScreen()));
+                          Navigator.of(context).push(
+                              MaterialPageRoute(builder: (_) => SalaryScreen())
+                          );
                         },
                       ),
                       BuildAdministrativeList(
                         image: "assets/SVG/images/salary.svg",
-                        text:
-                        "انشاء شركة جديدة",
+                        text: AppLocalizations.of(context)!.createNewCompany,
                         onTap: () {
-                          Navigator.of(context).push(MaterialPageRoute(
-                              builder: (_) => CompanyScreen()));
+                          Navigator.of(context).push(
+                              MaterialPageRoute(builder: (_) => CompanyScreen())
+                          );
                         },
                       ),
                       BuildAdministrativeList(
                         image: "assets/SVG/images/salary.svg",
-                        text:
-                        "الشركاء والمساهمون",
+                        text: AppLocalizations.of(context)!.partnersAndContributors,
                         onTap: () {
-                          Navigator.of(context).push(MaterialPageRoute(
-                              builder: (_) => PartnersAndContributors()));
+                          Navigator.of(context).push(
+                              MaterialPageRoute(builder: (_) => PartnersAndContributors())
+                          );
                         },
                       ),
                       BuildAdministrativeList(
                         image: "assets/SVG/images/salary.svg",
-                        text:
-                        "تعريف المصاريف",
+                        text: AppLocalizations.of(context)!.defineExpenses,
                         onTap: () {
-                          Navigator.of(context).push(MaterialPageRoute(
-                              builder: (_) => CreateNewTypeExpense()));
+                          Navigator.of(context).push(
+                              MaterialPageRoute(builder: (_) => CreateNewTypeExpense())
+                          );
                         },
                       ),
                       BuildAdministrativeList(
                         image: "assets/SVG/images/salary.svg",
-                        text: "مصاريف المركبات",
+                        text: AppLocalizations.of(context)!.vehicleExpenses,
                         onTap: () {
-                          Navigator.of(context).push(MaterialPageRoute(
-                              builder: (_) => const VehicleExpensesScreen()));
+                          Navigator.of(context).push(
+                              MaterialPageRoute(builder: (_) => const VehicleExpensesScreen())
+                          );
                         },
                       ),
                       BuildAdministrativeList(
                         image: "assets/SVG/images/salary.svg",
-                        text:
-                        "المصاريف الإدارية",
+                        text: AppLocalizations.of(context)!.administrativeExpenses,
                         onTap: () {
-                          Navigator.of(context).push(MaterialPageRoute(
-                              builder: (_) => AddExpenseScreen()));
+                          Navigator.of(context).push(
+                              MaterialPageRoute(builder: (_) => AddExpenseScreen())
+                          );
                         },
                       ),
                       BuildAdministrativeList(
                         image: "assets/SVG/images/salary.svg",
-                        text:
-                        "محاسبة العملاء",
+                        text: AppLocalizations.of(context)!.customerAccounting,
                         onTap: () {
-                          Navigator.of(context).push(MaterialPageRoute(
-                              builder: (_) => AddCustomerAccountScreen()));
+                          Navigator.of(context).push(
+                              MaterialPageRoute(builder: (_) => AddCustomerAccountScreen())
+                          );
                         },
                       ),
                     ],

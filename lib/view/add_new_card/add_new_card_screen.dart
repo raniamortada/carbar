@@ -142,7 +142,7 @@ class AddNewCardScreen extends StatelessWidget {
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  hintText: 'الاسم على البطاقة',
+                  hintText: AppLocalizations.of(context)!.nameOnCard,
                 ),
               ),
               SizedBox(height: 40),
