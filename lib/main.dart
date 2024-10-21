@@ -1,39 +1,26 @@
 import 'package:carbar/controller/languag_cubit/loce_cubit.dart';
 import 'package:carbar/controller/languag_cubit/loce_state.dart';
+import 'package:carbar/firebase_options.dart';
 import 'package:carbar/view/auth/login_screen.dart';
-import 'package:carbar/view/expense/expense_add_screen.dart';
-import 'package:carbar/view/garage_settings/garage_settings_screen.dart';
 import 'package:carbar/view/home/home_screen.dart';
-import 'package:carbar/view/number_of_cars/number_of_cars_screen.dart';
-import 'package:carbar/view/salary/salary_screen.dart';
-import 'package:carbar/view/splash/splash_screen.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
 import 'shared/local/cach_helper.dart';
 import 'shared/remote/dio.dart';
-import 'view/add_new_card/add_new_card_screen.dart';
-import 'view/auth2/forgot_password2.dart';
-import 'view/edit_profile/edit_profile_screen.dart';
-import 'view/my_booking/my_booking_screen.dart';
-import 'view/orderDetails/order_details_screen.dart';
-import 'view/payment_details/payment_details_screen.dart';
-import 'view/payment_done_show/payment_done_show_screen.dart';
-import 'view/payment_options/payment_options_screen.dart';
-import 'view/profile/profile_screen.dart';
-import 'view/send_message/send_message_screen.dart';
-import 'view/show_payment_details/show_payment_details_screen.dart';
-import 'view/vehicle_expenses/vehicle_expenses_screen.dart';
-
+import 'view/order_details2/order_details_screen2.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await CacheHelper.init();
   await DioHelper.initail();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   runApp(const MyApp());
 }
@@ -79,7 +66,7 @@ class MyApp extends StatelessWidget {
               supportedLocales: AppLocalizations.supportedLocales,
               locale: state.locale,
               debugShowCheckedModeBanner: false,
-              home: HomeScreen()
+              home: OrderDetailsScreen2()
               //(CacheHelper.getString('token')!= '') ? const HomeScreen() : const LoginScreen(),
             );
           }

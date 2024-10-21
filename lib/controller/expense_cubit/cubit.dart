@@ -82,6 +82,47 @@ class ExpenseCubit extends Cubit<ExpenseState>{
       emit(AddExpenseErrorState(e.toString()));
     });
   }
+  postCarExpense(
+      {
+        required String? recipientName,
+        required String? company_id,
+        required String? type_expense_id,
+        required String? car_number,
+        required String? type_car,
+        required String? driver_name,
+        required String? notes,
+        required String? remaining_amount,
+        required String? total_amount,
+        required String? amount_paid,
+        required List<XFile>? attachments,
+      }
+      )async {
+    emit(AddCarExpenseLoadingState());
+    FormData formData= FormData.fromMap({
+      "company_id": company_id,
+      "type_expense_id": type_expense_id,
+      "recipient": recipientName,
+      "car_number": car_number,
+      "type_car": type_car,
+      "driver_name": driver_name,
+      "total_amount": total_amount,
+      "amount_paid": amount_paid,
+      "remaining_amount": remaining_amount, // total_amount - amount_paid (3000 - 1000 = 2000)
+      "notes": notes, // send request text or null
+      "attachments": attachments != null
+          ? await Future.wait(attachments.map((file) async => await MultipartFile.fromFile(file.path, filename: file.name)).toList()) : null,
+    });
+    DioHelper.postWithImageData(
+      url:  AppConstant.addCarExpenseEndpoint,
+      token: CacheHelper.getString('token'),
+      formdata: formData
+    ).then((value){
+      emit(AddCarExpenseSuccessState());
+      print(value.data);
+    }).catchError((e){
+      emit(AddCarExpenseErrorState(e.toString()));
+    });
+  }
 
   List allExpenses = [];
   getExpense(){

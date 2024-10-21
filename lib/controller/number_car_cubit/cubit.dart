@@ -11,7 +11,7 @@ import 'package:image_picker/image_picker.dart';
 class NumberCarCubit extends Cubit<NumberCarState>{
   NumberCarCubit() : super(NumberCarInitialState());
   static NumberCarCubit get(context) => BlocProvider.of(context);
-
+  String? postNumberCarErrorMessage;
   postNumberCar(
       {
         required String company_id,
@@ -43,8 +43,17 @@ class NumberCarCubit extends Cubit<NumberCarState>{
     ).then((value){
       emit(AddNumberCarSuccessState());
       print(value.data);
-    }).catchError((e){
-      emit(AddNumberCarErrorState(e.toString()));
+    }).catchError((error){
+      if (error is DioError) {
+        if (error.response != null) {
+          postNumberCarErrorMessage = error.response?.data['message'] ?? 'Something went wrong';
+        } else {
+          postNumberCarErrorMessage = error.message!;
+        }
+      } else {
+        postNumberCarErrorMessage = error.toString();
+      }
+      emit(AddNumberCarErrorState(error.toString()));
     });
   }
 

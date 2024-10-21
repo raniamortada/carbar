@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "874403054696",
+    "project_id": "barcar-10f7a",
+    "storage_bucket": "barcar-10f7a.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:874403054696:android:e8a09f8be5e2b0f430e7dd",
+        "android_client_info": {
+          "package_name": "com.invoiceer.carbar"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDUIIhzuzj7dJ6ntPdMmiHjWQiTu93eUjY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

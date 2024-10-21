@@ -1,6 +1,10 @@
 import 'dart:io';
 import 'package:carbar/controller/client_cubit/cubit.dart';
 import 'package:carbar/controller/client_cubit/state.dart';
+import 'package:carbar/controller/company_cubit/cubit.dart';
+import 'package:carbar/controller/company_cubit/state.dart';
+import 'package:carbar/controller/issuance_blog_cubit/cubit.dart';
+import 'package:carbar/controller/issuance_blog_cubit/state.dart';
 import 'package:carbar/utills/colors.dart';
 import 'package:carbar/utills/components.dart';
 import 'package:dotted_border/dotted_border.dart';
@@ -10,6 +14,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intl/intl.dart';
 
 class IssuanceScreen extends StatefulWidget {
   @override
@@ -17,19 +22,62 @@ class IssuanceScreen extends StatefulWidget {
 }
 
 class _IssuanceScreenState extends State<IssuanceScreen> {
-  var nameEnController = TextEditingController();
-  var addressController = TextEditingController();
-  var phoneNumberController = TextEditingController();
-  var emailController = TextEditingController();
-  var passwordController = TextEditingController();
-  var countryController = TextEditingController();
-  var cityController = TextEditingController();
+  var loginDateController = TextEditingController();
+  var logoutDateController = TextEditingController();
+  var totalAmoutController = TextEditingController();
+  var discountController = TextEditingController();
+  var needAmountController = TextEditingController();
+  var realDateController = TextEditingController();
+  var floorNumberController = TextEditingController();
+  var accountNumberController = TextEditingController();
   final picker = ImagePicker();
   List listClientImage = [];
   List<XFile> listXClientImage = [];
   XFile? XImageFileClient;
   File? clientImage;
-
+  String? selectCompany;
+  DateTime? _selectedDate;
+  DateTime? _selectedOtherDate;
+  DateTime? _selectedRealDate;
+  var selectedDate;
+  var selectedOtherDate;
+  var selectedRealDate;
+  Future<void> _selectDate(BuildContext context, date, bool? other,) async {
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2101),
+    );
+    if (picked != null) {
+      setState(() {
+        if (other == false) _selectedDate = picked;
+        if (other == true) _selectedOtherDate = picked;
+        var outputFormat = DateFormat('yyyy-MM-dd');
+        var outputDate = outputFormat.format((other == false) ? _selectedDate! : _selectedOtherDate!);
+        if (other == false) selectedDate = outputDate;
+        if (other == true) selectedOtherDate = outputDate;
+        print(date);
+      });
+    }
+  }
+  Future<void> _selectRealDate(BuildContext context, date,) async {
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2101),
+    );
+    if (picked != null) {
+      setState(() {
+        _selectedRealDate = picked;
+        var outputFormat = DateFormat('yyyy-MM-dd');
+        var outputDate = outputFormat.format(_selectedRealDate!);
+        selectedRealDate = outputDate;
+        print(date);
+      });
+    }
+  }
   Future<void> getProfileImageByCam({
     image1,
     image2,
@@ -69,175 +117,207 @@ class _IssuanceScreenState extends State<IssuanceScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => ClientCubit(),
-      child: BlocConsumer<ClientCubit, ClientState>(
-        listener: (context, state) {
-          if (state is AddClientSuccessState) {
-            Fluttertoast.showToast(
-                msg: AppLocalizations.of(context)!.addClientSuccess,
-                backgroundColor: Colors.green.shade400);
-          }
-        },
-        builder: (context, state) {
-          if (state is AddClientLoadingState) {
-            return Scaffold(
-              body: Center(child: CircularProgressIndicator()),
-            );
-          } else {
-            return SafeArea(
-              child: Scaffold(
-                backgroundColor: ColorManager.white,
-                body: Padding(
-                  padding: EdgeInsets.all(16.0),
-                  child: Column(
-                    children: [
-                      buildHeader(title: AppLocalizations.of(context)!.addNewClient),
-                      SizedBox(height: 40),
-                      Expanded(
-                        child: ListView(
-                          children: [
-                            buildTextField(
-                                AppLocalizations.of(context)!.fullName,
-                                nameEnController),
-                            buildTextField(
-                                AppLocalizations.of(context)!.phoneNumber,
-                                phoneNumberController),
-                            buildTextField(
-                                AppLocalizations.of(context)!.country,
-                                countryController),
-                            buildTextField(
-                                AppLocalizations.of(context)!.city,
-                                cityController),
-                            buildTextField(
-                                AppLocalizations.of(context)!.address,
-                                addressController),
-                            buildTextField(
-                                AppLocalizations.of(context)!.email,
-                                emailController),
-                            buildTextField(
-                                AppLocalizations.of(context)!.password,
-                                passwordController,
-                                isPassword: true),
-                            SizedBox(height: 20),
-                            Center(
-                              child: Text(
-                                AppLocalizations.of(context)!.clientImage,
-                                style: TextStyle(
-                                    color: ColorManager.textColor,
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w700),
-                              ),
-                            ),
-                            SizedBox(height: 5),
-                            InkWell(
-                              onTap: () async {
-                                await getImage(
-                                    image1: clientImage,
-                                    image2: XImageFileClient,
-                                    list2: listXClientImage,
-                                    one: false,
-                                    list: listClientImage);
-                                print('CLIENT IMAGE -----> ${listClientImage}');
-                              },
-                              child: Center(
-                                child: DottedBorder(
-                                  color: ColorManager.textColor,
+    return MultiBlocProvider(providers: [
+      BlocProvider(create: (context)=> CompanyCubit()..getCompany()),
+      BlocProvider(create: (context)=> IssuanceCubit()),
+    ], child:  BlocConsumer<IssuanceCubit, IssuanceState>(
+      listener: (context, state) {
+        if (state is AddIssuanceBlogSuccessState) {
+          Fluttertoast.showToast(
+              msg: "Add_Issuance_Blog_Successful",
+              backgroundColor: Colors.green.shade400);
+        }
+      },
+      builder: (context, state) {
+        if (state is AddIssuanceBlogLoadingState) {
+          return Scaffold(
+            body: Center(child: CircularProgressIndicator()),
+          );
+        } else {
+          return SafeArea(
+            child: Scaffold(
+              backgroundColor: ColorManager.white,
+              body: Padding(
+                padding: EdgeInsets.all(16.0),
+                child: Column(
+                  children: [
+                    buildHeader(title: "اصدار فيشة"),
+                    SizedBox(height: 40),
+                    Expanded(
+                      child: ListView(
+                        children: [
+                          BlocConsumer<CompanyCubit, CompanyState>(
+                            listener: (context, state){},
+                            builder: (context, state){
+                              return buildDropdownButton(
+                                  onChange: (value) {
+                                    setState(() {
+                                      selectCompany = value;
+                                    });
+                                  },
+                                  hint: AppLocalizations.of(context)!.selectCompany,
+                                  item: CompanyCubit.get(context)
+                                      .allCompanys
+                                      .map((value) {
+                                    return DropdownMenuItem(
+                                      value: value['id'].toString(),
+                                      child: Text(
+                                        value['name'],
+                                        style: TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w400,
+                                            color: Color(0xff000000)
+                                                .withOpacity(0.74)),
+                                      ),
+                                    );
+                                  }).toList(),
+                                  value: selectCompany);
+                            },
+                          ),
+                          SizedBox(height: 12,),
+                          Expanded(
+                              child: GestureDetector(
+                                onTap: () async {
+                                  await _selectDate(context, selectedDate, false);
+                                },
+                                child: Padding(
+                                  padding:
+                                  const EdgeInsets.symmetric(vertical: 8.0),
                                   child: Container(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 0, vertical: 10),
-                                    child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      crossAxisAlignment: CrossAxisAlignment.center,
-                                      children: [
-                                        Container(
-                                          height: 30,
-                                          width: 30,
-                                          child: listClientImage.isEmpty
-                                              ? SvgPicture.asset(
-                                            "assets/SVG/images/ph_image-bold.svg",
-                                            fit: BoxFit.contain,
-                                          )
-                                              : Image(
-                                            image: FileImage(
-                                                listClientImage[0]['view']),
-                                            fit: BoxFit.fill,
-                                          ),
-                                        ),
-                                        Padding(
-                                          padding: const EdgeInsets.all(8.0),
-                                          child: RichText(
-                                            textAlign: TextAlign.center,
-                                            text: TextSpan(
-                                              text: AppLocalizations.of(context)!
-                                                  .dropYourImage,
-                                              style: TextStyle(
-                                                  color: Colors.grey,
-                                                  fontSize: 10),
-                                              children: <TextSpan>[
-                                                TextSpan(
-                                                  text: AppLocalizations.of(context)!
-                                                      .clickToBrowse,
-                                                  style: TextStyle(
-                                                      color: ColorManager.textColor,
-                                                      fontSize: 10),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      ],
+                                    height: 55,
+                                    alignment: Alignment.centerRight,
+                                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(6),
+                                        border:
+                                        Border.all(color:const Color(0xFF000000))),
+                                    child: Text(
+                                      (selectedDate != null) ? '$selectedDate' : "تسجيل عملية الدخول",
+                                      style: const TextStyle(
+                                          fontFamily: 'HeadlandOne',
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w400,
+                                          color: Color(0xff000000)),
                                     ),
                                   ),
                                 ),
+                              )),
+                          Expanded(
+                              child: GestureDetector(
+                                onTap: () async {
+                                  await _selectDate(context, selectedOtherDate, true);
+                                },
+                                child: Padding(
+                                  padding:
+                                  const EdgeInsets.symmetric(vertical: 8.0),
+                                  child: Container(
+                                    height: 55,
+                                    alignment: Alignment.centerRight,
+                                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(6),
+                                        border:
+                                        Border.all(color:const Color(0xFF000000))),
+                                    child: Text(
+                                      (selectedOtherDate != null) ? '$selectedOtherDate' : "تسجيل عملية الخروج",
+                                      style: const TextStyle(
+                                          fontFamily: 'HeadlandOne',
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w400,
+                                          color: Color(0xff000000)),
+                                    ),
+                                  ),
+                                ),
+                              )),
+                          buildTextField(
+                              "الحساب الكلي",
+                              totalAmoutController),
+                          buildTextField(
+                              "الخصومات",
+                              discountController),
+                          buildTextField(
+                              "المبلغ المطلوب",
+                              needAmountController),
+                          Expanded(
+                              child: GestureDetector(
+                                onTap: () async {
+                                  await _selectRealDate(context, selectedRealDate,);
+                                },
+                                child: Padding(
+                                  padding:
+                                  const EdgeInsets.symmetric(vertical: 8.0),
+                                  child: Container(
+                                    height: 55,
+                                    alignment: Alignment.centerRight,
+                                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(6),
+                                        border:
+                                        Border.all(color:const Color(0xFF000000))),
+                                    child: Text(
+                                      (selectedRealDate != null) ? '$selectedRealDate' : "الوقت الفعلي لإنشاء الفاتورة",
+                                      style: const TextStyle(
+                                          fontFamily: 'HeadlandOne',
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w400,
+                                          color: Color(0xff000000)),
+                                    ),
+                                  ),
+                                ),
+                              )),
+                          buildTextField(
+                          "رقم الدور",
+                              floorNumberController),
+                          buildTextField(
+                          "رقم الحساب المحاسبي ",
+                              accountNumberController),
+
+                          SizedBox(height: 20),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: CustomButtonHome(
+                                  onPressed: () {
+                                    IssuanceCubit.get(context).postIssuanceBlog(
+                                      total_amount: totalAmoutController.text,
+                                      discount: discountController.text,
+                                      company_id: selectCompany.toString(),
+                                      accounting_account_number: accountNumberController.text,
+                                      floor_number: floorNumberController.text,
+                                      logging_date: selectedDate.toString(),
+                                      logout_date: selectedOtherDate.toString()
+                                    );
+                                  },
+                                  title: AppLocalizations.of(context)!.save,
+                                  cancel: false,
+                                  textColor: ColorManager.white,
+                                ),
                               ),
-                            ),
-                            SizedBox(height: 20),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Expanded(
-                                  child: CustomButtonHome(
-                                    onPressed: () {
-                                      ClientCubit.get(context).postClient(
-                                        email: emailController.text,
-                                        password: passwordController.text,
-                                        address: addressController.text,
-                                        phoneNumber: phoneNumberController.text,
-                                        image: listXClientImage,
-                                        name: nameEnController.text,
-                                      );
-                                    },
-                                    title: AppLocalizations.of(context)!.save,
-                                    cancel: false,
-                                    textColor: ColorManager.white,
-                                  ),
+                              SizedBox(width: 20),
+                              Expanded(
+                                child: CustomButtonHome(
+                                  onPressed: () {
+                                    Navigator.pop(context);
+                                  },
+                                  title: AppLocalizations.of(context)!.cancel,
+                                  cancel: true,
+                                  textColor: ColorManager.textColor,
                                 ),
-                                SizedBox(width: 20),
-                                Expanded(
-                                  child: CustomButtonHome(
-                                    onPressed: () {
-                                      Navigator.pop(context);
-                                    },
-                                    title: AppLocalizations.of(context)!.cancel,
-                                    cancel: true,
-                                    textColor: ColorManager.textColor,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
-            );
-          }
-        },
-      ),
-    );
+            ),
+          );
+        }
+      },
+    ));
   }
 
   Future<void> getImage({image1, image2, list, bool one = true, list2}) =>

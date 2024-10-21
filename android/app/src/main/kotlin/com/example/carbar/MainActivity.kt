@@ -1,4 +1,4 @@
-package com.example.carbar
+package com.invoiceer.carbar
 
 import io.flutter.embedding.android.FlutterActivity
 
