@@ -20,6 +20,12 @@ class AddExpenseErrorState extends ExpenseState{
   final error;
   AddExpenseErrorState(this.error);
 }
+class AddCarExpenseLoadingState extends ExpenseState{}
+class AddCarExpenseSuccessState extends ExpenseState{}
+class AddCarExpenseErrorState extends ExpenseState{
+  final error;
+  AddCarExpenseErrorState(this.error);
+}
 class GetExpenseLoadingState extends ExpenseState{}
 class GetExpenseSuccessState extends ExpenseState{}
 class GetExpenseErrorState extends ExpenseState{

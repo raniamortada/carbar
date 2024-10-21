@@ -7,6 +7,7 @@ import 'package:carbar/utills/colors.dart';
 import 'package:carbar/utills/components.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -56,13 +57,9 @@ class _GarageSettingsScreenState extends State<GarageSettingsScreen> {
     child: BlocConsumer<GarageCubit, GarageState>(
       listener: (context, state){
         if(state is AddGarageSuccessState){
-          navigateTo(
-            context: context,
-            screen: NumberOfCarsScreen(
-              garageId: state.garageId,
-              garageShape: title,
-            )
-          );
+          Fluttertoast.showToast(
+              msg: "Add_Garage_Setting_Successful",
+              backgroundColor: Colors.green.shade400);
         }
       },
       builder: (context, state){

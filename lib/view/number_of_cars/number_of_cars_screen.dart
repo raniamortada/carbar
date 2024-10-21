@@ -1,4 +1,6 @@
 import 'dart:io';
+import 'package:carbar/controller/garage_cubit/cubit.dart';
+import 'package:carbar/controller/garage_cubit/state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -13,11 +15,6 @@ import 'package:carbar/controller/number_car_cubit/cubit.dart';
 import 'package:carbar/controller/number_car_cubit/state.dart';
 
 class NumberOfCarsScreen extends StatefulWidget {
-  final garageId;
-  final garageShape;
-
-  NumberOfCarsScreen({this.garageId, this.garageShape});
-
   @override
   State<NumberOfCarsScreen> createState() => _NumberOfCarsScreenState();
 }
@@ -30,6 +27,7 @@ class _NumberOfCarsScreenState extends State<NumberOfCarsScreen> {
   final carWidthController = TextEditingController();
   final carLengthController = TextEditingController();
   String? selectCompany;
+  String? selectGarage;
   final picker = ImagePicker();
   XFile? XImageFileAttachment;
   File? attachmentImage;
@@ -71,11 +69,11 @@ class _NumberOfCarsScreenState extends State<NumberOfCarsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    garageShapeController.text = widget.garageShape;
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => NumberCarCubit()),
         BlocProvider(create: (context) => CompanyCubit()..getCompany()),
+        BlocProvider(create: (context) => GarageCubit()..getGarage()),
       ],
       child: BlocConsumer<NumberCarCubit, NumberCarState>(
         listener: (context, state) {
@@ -85,129 +83,171 @@ class _NumberOfCarsScreenState extends State<NumberOfCarsScreen> {
               backgroundColor: Colors.green.shade400,
             );
           }
+          if (state is AddNumberCarErrorState) {
+            if(NumberCarCubit.get(context).postNumberCarErrorMessage != null){
+              Fluttertoast.showToast(
+                msg: NumberCarCubit.get(context).postNumberCarErrorMessage!,
+                backgroundColor: Colors.red,
+              );
+            }
+          }
         },
         builder: (context, state) {
-          return Scaffold(
-            body: Padding(
-              padding: const EdgeInsets.all(20.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  buildHeader(title: AppLocalizations.of(context)!.numberOfCars),
-                  BlocConsumer<CompanyCubit, CompanyState>(
-                    listener: (context, state) {},
-                    builder: (context, state) {
-                      return buildDropdownButton(
-                        onChange: (value) {
-                          setState(() {
-                            selectCompany = value;
-                          });
-                        },
-                        hint: AppLocalizations.of(context)!.companyName,
-                        item: CompanyCubit.get(context).allCompanys.map((value) {
-                          return DropdownMenuItem(
-                            value: value['id'].toString(),
-                            child: Text(
-                              value['full_name'],
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w400,
-                                color: Color(0xff000000).withOpacity(0.74),
-                              ),
-                            ),
-                          );
-                        }).toList(),
-                        value: selectCompany,
-                      );
-                    },
-                  ),
-                  SizedBox(height: 12),
-                  buildTextField(AppLocalizations.of(context)!.selectGarageShape, garageShapeController),
-                  SizedBox(height: 10),
-                  buildTextField(AppLocalizations.of(context)!.numberOfCarsInGarage, numberOfCarsController),
-                  SizedBox(height: 10),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Expanded(child: buildTextField(AppLocalizations.of(context)!.carParkLength, carLengthController)),
-                      SizedBox(width: 10),
-                      Expanded(child: buildTextField(AppLocalizations.of(context)!.carParkWidth, carWidthController)),
-                    ],
-                  ),
-                  SizedBox(height: 10),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Expanded(child: buildTextField(AppLocalizations.of(context)!.garageLength, parkingLengthController)),
-                      SizedBox(width: 10),
-                      Expanded(child: buildTextField(AppLocalizations.of(context)!.garageWidth, parkingWidthController)),
-                    ],
-                  ),
-                  SizedBox(height: 10),
-                  ButtonId(
-                    onPressed: () async {
-                      await getImage(
-                        image1: attachmentImage,
-                        image2: XImageFileAttachment,
-                        list2: listXAttachmentImage,
-                        one: false,
-                        list: listAttachmentImage,
-                      );
-                    },
-                    title: AppLocalizations.of(context)!.addAttachment,
-                  ),
-                  SizedBox(height: 20),
-                  GridView.builder(
-                    physics: const NeverScrollableScrollPhysics(),
-                    shrinkWrap: true,
-                    itemCount: listAttachmentImage.length,
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 4),
-                    itemBuilder: (c, i) {
-                      return buildCustomContainer(file: listAttachmentImage[i]['view']);
-                    },
-                  ),
-                  SizedBox(height: 20),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      Expanded(
-                        child: CustomButtonHome(
-                          cancel: false,
-                          onPressed: () {
-                            NumberCarCubit.get(context).postNumberCar(
-                              company_id: selectCompany.toString(),
-                              garage_id: widget.garageId,
-                              parking_number: numberOfCarsController.text,
-                              long_car_park: carLengthController.text,
-                              width_car_park: carWidthController.text,
-                              long_parking: parkingLengthController.text,
-                              width_parking: parkingWidthController.text,
-                              attachments: (listXAttachmentImage.isNotEmpty) ? listXAttachmentImage : null,
-                            );
-                          },
-                          title: AppLocalizations.of(context)!.save,
-                          color: ColorManager.textColor,
-                          textColor: ColorManager.white,
-                        ),
-                      ),
-                      SizedBox(width: 20),
-                      Expanded(
-                        child: CustomButtonHome(
-                          onPressed: () {
-                            Navigator.pop(context);
-                          },
-                          title: AppLocalizations.of(context)!.cancel,
-                          cancel: true,
-                          color: ColorManager.white,
-                          textColor: ColorManager.textColor,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+          if(state is AddNumberCarLoadingState){
+            return Scaffold(
+              body: Center(
+                child: CircularProgressIndicator(),
               ),
-            ),
-          );
+            );
+          }else{
+            return Scaffold(
+              body: Padding(
+                padding: const EdgeInsets.all(20.0),
+                child: ListView(
+                  children: [
+                    buildHeader(title: AppLocalizations.of(context)!.numberOfCars),
+                    SizedBox(height: 20,),
+                    BlocConsumer<CompanyCubit, CompanyState>(
+                      listener: (context, state) {},
+                      builder: (context, state) {
+                        return buildDropdownButton(
+                          onChange: (value) {
+                            setState(() {
+                              selectCompany = value;
+                            });
+                          },
+                          hint: AppLocalizations.of(context)!.companyName,
+                          item: CompanyCubit.get(context).allCompanys.map((value) {
+                            return DropdownMenuItem(
+                              value: value['id'].toString(),
+                              child: Text(
+                                value['full_name'],
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w400,
+                                  color: Color(0xff000000).withOpacity(0.74),
+                                ),
+                              ),
+                            );
+                          }).toList(),
+                          value: selectCompany,
+                        );
+                      },
+                    ),
+                    SizedBox(height: 20),
+                    BlocConsumer<GarageCubit, GarageState>(
+                      listener: (context, state) {},
+                      builder: (context, state) {
+                        return buildDropdownButton(
+                          onChange: (value) {
+                            setState(() {
+                              selectGarage = value;
+                            });
+                          },
+                          hint: "تحديد شكل الكراج",
+                          item: GarageCubit.get(context).allGarages.map((value) {
+                            return DropdownMenuItem(
+                              value: value['id'].toString(),
+                              child: Text(
+                                value['name'],
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w400,
+                                  color: Color(0xff000000).withOpacity(0.74),
+                                ),
+                              ),
+                            );
+                          }).toList(),
+                          value: selectGarage,
+                        );
+                      },
+                    ),
+                    SizedBox(height: 12),
+                    buildTextField(AppLocalizations.of(context)!.numberOfCarsInGarage, numberOfCarsController),
+                    SizedBox(height: 10),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(child: buildTextField(AppLocalizations.of(context)!.carParkLength, carLengthController)),
+                        SizedBox(width: 10),
+                        Expanded(child: buildTextField(AppLocalizations.of(context)!.carParkWidth, carWidthController)),
+                      ],
+                    ),
+                    SizedBox(height: 10),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(child: buildTextField(AppLocalizations.of(context)!.garageLength, parkingLengthController)),
+                        SizedBox(width: 10),
+                        Expanded(child: buildTextField(AppLocalizations.of(context)!.garageWidth, parkingWidthController)),
+                      ],
+                    ),
+                    SizedBox(height: 10),
+                    ButtonId(
+                      onPressed: () async {
+                        await getImage(
+                          image1: attachmentImage,
+                          image2: XImageFileAttachment,
+                          list2: listXAttachmentImage,
+                          one: false,
+                          list: listAttachmentImage,
+                        );
+                      },
+                      title: AppLocalizations.of(context)!.addAttachment,
+                    ),
+                    SizedBox(height: 20),
+                    GridView.builder(
+                      physics: const NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
+                      itemCount: listAttachmentImage.length,
+                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 4),
+                      itemBuilder: (c, i) {
+                        return buildCustomContainer(file: listAttachmentImage[i]['view']);
+                      },
+                    ),
+                    SizedBox(height: 20),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        Expanded(
+                          child: CustomButtonHome(
+                            cancel: false,
+                            onPressed: () {
+                              NumberCarCubit.get(context).postNumberCar(
+                                company_id: selectCompany.toString(),
+                                garage_id: selectGarage.toString(),
+                                parking_number: numberOfCarsController.text,
+                                long_car_park: carLengthController.text,
+                                width_car_park: carWidthController.text,
+                                long_parking: parkingLengthController.text,
+                                width_parking: parkingWidthController.text,
+                                attachments: (listXAttachmentImage.isNotEmpty) ? listXAttachmentImage : null,
+                              );
+                            },
+                            title: AppLocalizations.of(context)!.save,
+                            color: ColorManager.textColor,
+                            textColor: ColorManager.white,
+                          ),
+                        ),
+                        SizedBox(width: 20),
+                        Expanded(
+                          child: CustomButtonHome(
+                            onPressed: () {
+                              Navigator.pop(context);
+                            },
+                            title: AppLocalizations.of(context)!.cancel,
+                            cancel: true,
+                            color: ColorManager.white,
+                            textColor: ColorManager.textColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }
         },
       ),
     );
