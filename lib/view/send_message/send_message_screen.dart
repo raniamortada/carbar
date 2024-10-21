@@ -15,7 +15,6 @@ class _SendMessageScreenState extends State<SendMessageScreen> {
 
   @override
   void dispose() {
-    // Dispose controllers to free resources
     fullNameController.dispose();
     emailController.dispose();
     messageController.dispose();
@@ -23,14 +22,11 @@ class _SendMessageScreenState extends State<SendMessageScreen> {
   }
 
   void _sendMessage() {
-    // Implement your sending message logic here
+
     String fullName = fullNameController.text;
     String email = emailController.text;
     String message = messageController.text;
 
-    // Add your send logic (e.g., API call)
-
-    // Clear fields after sending
     fullNameController.clear();
     emailController.clear();
     messageController.clear();

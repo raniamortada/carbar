@@ -124,7 +124,7 @@ class _IssuanceScreenState extends State<IssuanceScreen> {
       listener: (context, state) {
         if (state is AddIssuanceBlogSuccessState) {
           Fluttertoast.showToast(
-              msg: "Add_Issuance_Blog_Successful",
+              msg: AppLocalizations.of(context)!.addIssuanceBlogSuccessful,
               backgroundColor: Colors.green.shade400);
         }
       },
@@ -141,7 +141,7 @@ class _IssuanceScreenState extends State<IssuanceScreen> {
                 padding: EdgeInsets.all(16.0),
                 child: Column(
                   children: [
-                    buildHeader(title: "اصدار فيشة"),
+                    buildHeader(title: AppLocalizations.of(context)!.issuingPlug),
                     SizedBox(height: 40),
                     Expanded(
                       child: ListView(
@@ -192,7 +192,7 @@ class _IssuanceScreenState extends State<IssuanceScreen> {
                                         border:
                                         Border.all(color:const Color(0xFF000000))),
                                     child: Text(
-                                      (selectedDate != null) ? '$selectedDate' : "تسجيل عملية الدخول",
+                                      (selectedDate != null) ? '$selectedDate' : AppLocalizations.of(context)!.login,
                                       style: const TextStyle(
                                           fontFamily: 'HeadlandOne',
                                           fontSize: 16,
@@ -219,7 +219,7 @@ class _IssuanceScreenState extends State<IssuanceScreen> {
                                         border:
                                         Border.all(color:const Color(0xFF000000))),
                                     child: Text(
-                                      (selectedOtherDate != null) ? '$selectedOtherDate' : "تسجيل عملية الخروج",
+                                      (selectedOtherDate != null) ? '$selectedOtherDate' : AppLocalizations.of(context)!.logout,
                                       style: const TextStyle(
                                           fontFamily: 'HeadlandOne',
                                           fontSize: 16,
@@ -230,13 +230,13 @@ class _IssuanceScreenState extends State<IssuanceScreen> {
                                 ),
                               )),
                           buildTextField(
-                              "الحساب الكلي",
+                              AppLocalizations.of(context)!.totalAmount,
                               totalAmoutController),
                           buildTextField(
-                              "الخصومات",
+                              AppLocalizations.of(context)!.discounts,
                               discountController),
                           buildTextField(
-                              "المبلغ المطلوب",
+                              AppLocalizations.of(context)!.amountRequired,
                               needAmountController),
                           Expanded(
                               child: GestureDetector(
@@ -255,7 +255,7 @@ class _IssuanceScreenState extends State<IssuanceScreen> {
                                         border:
                                         Border.all(color:const Color(0xFF000000))),
                                     child: Text(
-                                      (selectedRealDate != null) ? '$selectedRealDate' : "الوقت الفعلي لإنشاء الفاتورة",
+                                      (selectedRealDate != null) ? '$selectedRealDate' : AppLocalizations.of(context)!.actualTimeToCreateInvoice,
                                       style: const TextStyle(
                                           fontFamily: 'HeadlandOne',
                                           fontSize: 16,
@@ -266,10 +266,10 @@ class _IssuanceScreenState extends State<IssuanceScreen> {
                                 ),
                               )),
                           buildTextField(
-                          "رقم الدور",
+                          AppLocalizations.of(context)!.floorNumber,
                               floorNumberController),
                           buildTextField(
-                          "رقم الحساب المحاسبي ",
+                          AppLocalizations.of(context)!.accountingAccountNumber,
                               accountNumberController),
 
                           SizedBox(height: 20),

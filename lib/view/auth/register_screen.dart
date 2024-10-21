@@ -25,7 +25,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return BlocProvider(create: (context)=> AuthCubit(),
     child: BlocConsumer<AuthCubit, AuthState>(
       listener: (context, state){
-        if(AuthCubit.get(context).registerModel!.message != "Admin created successfully"){
+        if(AuthCubit.get(context).registerModel!.message != AppLocalizations.of(context)!.adminCreatedSuccessfully){
           Fluttertoast.showToast(
             msg: "${AuthCubit.get(context).registerModel!.message}",
             backgroundColor: Colors.red.shade400,
@@ -33,7 +33,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         }
         if(state is RegisterSuccessState){
           Fluttertoast.showToast(
-            msg: "Register_Successfully",
+            msg: AppLocalizations.of(context)!.registerSuccessfully,
             backgroundColor: Colors.green,
           );
           finishNavigate(

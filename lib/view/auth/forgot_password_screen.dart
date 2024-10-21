@@ -78,7 +78,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     onPressed: () {
                       if (formKey.currentState?.validate() ?? false) {
                         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                          content: Text("linkSentSuccessfully"),
+                          content: Text(AppLocalizations.of(context)!.linkSentSuccessfully),
                           // content: Text(AppLocalizations.of(context)!
                           //     .linkSentSuccessfully),
                         ));

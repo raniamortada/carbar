@@ -41,7 +41,7 @@ class _LoginScreenState extends State<LoginScreen> {
       listener: (context, state){
         if (state is LoginSuccessState) {
           Fluttertoast.showToast(
-            msg: "Login_Successfully",
+            msg: AppLocalizations.of(context)!.loginSuccessfully,
             backgroundColor: Colors.green,
           );
             CacheHelper.setString(

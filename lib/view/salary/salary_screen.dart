@@ -228,7 +228,7 @@ class _SalaryScreenState extends State<SalaryScreen> {
                                             attachments: listXAttachmentImage
                                           );
                                         },
-                                        title: "Save",
+                                        title: AppLocalizations.of(context)!.save,
                                         cancel: false,
                                         textColor: ColorManager.white,
                                       ),
@@ -280,7 +280,7 @@ class _SalaryScreenState extends State<SalaryScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
                     Text(
-                      "selectPhoto",
+                      AppLocalizations.of(context)!.selectPhoto,
                       style: TextStyle(
                           fontSize: 20, color: ColorManager.textColor),
                     ),
@@ -318,7 +318,7 @@ class _SalaryScreenState extends State<SalaryScreen> {
                               ),
                             ),
                             Text(
-                              "gallery",
+                              AppLocalizations.of(context)!.gallery,
                               style: TextStyle(
                                   fontSize: 18, color: ColorManager.textColor),
                             ),
@@ -353,7 +353,7 @@ class _SalaryScreenState extends State<SalaryScreen> {
                               ),
                             ),
                             Text(
-                              "camera",
+                              AppLocalizations.of(context)!.camera,
                               style: TextStyle(fontSize: 18),
                             ),
                           ],

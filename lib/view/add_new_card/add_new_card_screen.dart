@@ -23,7 +23,6 @@ class AddNewCardScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // اختر تاريخًا
               Text(AppLocalizations.of(context)!.selectDate, style: TextStyle(fontSize: 16)),
               SizedBox(height: 8),
               TextField(
@@ -37,16 +36,14 @@ class AddNewCardScreen extends StatelessWidget {
               ),
               SizedBox(height: 20),
 
-              // ملخص الطلب
               Text(AppLocalizations.of(context)!.orderSummary, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               buildOrderSummary(),
               SizedBox(height: 10),
 
-              // أضف بطاقة جديدة
+
               Text(AppLocalizations.of(context)!.addNewCard, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
               SizedBox(height: 20),
 
-              // رقم البطاقة
               Text(AppLocalizations.of(context)!.cardNumber),
               SizedBox(height: 8),
               TextField(
@@ -54,7 +51,7 @@ class AddNewCardScreen extends StatelessWidget {
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  hintText: 'أدخل رقم البطاقة المكون من 12 رقمًا',
+                  hintText: AppLocalizations.of(context)!.enterYour12DigitCardNumber,
                 ),
                 keyboardType: TextInputType.number,
               ),
@@ -122,7 +119,7 @@ class AddNewCardScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(10),
                             ),
                             suffixIcon: Icon(Icons.visibility_off),
-                            hintText: 'CVV',
+                            hintText: AppLocalizations.of(context)!.cvv,
                           ),
                           obscureText: true,
                           keyboardType: TextInputType.number,
@@ -134,7 +131,6 @@ class AddNewCardScreen extends StatelessWidget {
               ),
               SizedBox(height: 20),
 
-              // اسم حامل البطاقة
               Text(AppLocalizations.of(context)!.cardHolderName),
               SizedBox(height: 8),
               TextField(

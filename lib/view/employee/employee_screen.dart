@@ -105,7 +105,7 @@ class _EmployeeScreenState extends State<EmployeeScreen> {
                                         selectCompany = value;
                                       });
                                     },
-                                    hint: "Company Name",
+                                    hint: AppLocalizations.of(context)!.companyName,
                                     item: CompanyCubit.get(context).allCompanys
                                         .map((value) {
                                       return DropdownMenuItem(

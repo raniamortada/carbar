@@ -144,7 +144,7 @@ class _NumberOfCarsScreenState extends State<NumberOfCarsScreen> {
                               selectGarage = value;
                             });
                           },
-                          hint: "تحديد شكل الكراج",
+                          hint: AppLocalizations.of(context)!.determineTheShapeOfTheGarage,
                           item: GarageCubit.get(context).allGarages.map((value) {
                             return DropdownMenuItem(
                               value: value['id'].toString(),

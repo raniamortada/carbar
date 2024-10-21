@@ -63,7 +63,7 @@ class ProfileScreen extends StatelessWidget {
             ),
             SizedBox(height: 16),
             Text(
-              'Ryo Alif Ramadhan',  // Example name, replace with actual data
+              'Ryo Alif Ramadhan',
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -87,10 +87,10 @@ class ProfileScreen extends StatelessWidget {
                     AppLocalizations.of(context)!.about, // Assuming "about" is the key for localization
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
-                  _buildInfoRow('Full Name', 'Ryo Alif Ramadhan'),
-                  _buildInfoRow('Email', 'ryoalif1998@gmail.com'),
-                  _buildInfoRow('Phone', '00962 000000000'),
-                  _buildInfoRow('Location', 'Jordan - Irbid - 21110'),
+                  _buildInfoRow("${AppLocalizations.of(context)!.fullName}", 'Ryo Alif Ramadhan'),
+                  _buildInfoRow("${AppLocalizations.of(context)!.email}", 'ryoalif1998@gmail.com'),
+                  _buildInfoRow("${AppLocalizations.of(context)!.phoneNumber}", '00962 000000000'),
+                  _buildInfoRow("${AppLocalizations.of(context)!.location}", 'Jordan - Irbid - 21110'),
                 ],
               ),
             ),

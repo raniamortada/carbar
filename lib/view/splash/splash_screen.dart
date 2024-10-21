@@ -27,7 +27,7 @@ class _SplashScreenState extends State<SplashScreen> {
   }
   @override
   void dispose() {
-    // Cancel ongoing work here
+
 
     super.dispose();
   }

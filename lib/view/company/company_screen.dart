@@ -127,14 +127,14 @@ class _CompanyScreenState extends State<CompanyScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      buildHeader(title: "إنشاء شركة جديدة"),
+                      buildHeader(title: AppLocalizations.of(context)!.createNewCompany),
                     buildDropdownButton(
                         onChange: (value) {
                           setState(() {
                             selectCompany = value;
                           });
                         },
-                        hint: "Company Type",
+                        hint: AppLocalizations.of(context)!.companyType,
                         item: CompanyCubit.get(context).allCompanyType
                             .map((value) {
                           return DropdownMenuItem(
@@ -150,19 +150,19 @@ class _CompanyScreenState extends State<CompanyScreen> {
                           );
                         }).toList(),
                         value: selectCompany),
-                      buildTextField("الاسم كاملاً", companyNameController),
-                      buildTextField("اسم المستخدم", usernameController),
-                      buildTextField("البريد الإلكتروني", emailController),
-                      buildTextField("رقم الهاتف", phoneController),
-                      buildTextField("Commercial Register", commercialRegisterController),
-                      buildTextField("كلمة المرور", passwordController),
-                      buildTextField("الدولة", countryController),
-                      buildTextField("المدينة", cityController),
-                      buildTextField("اللوكيشن", locationController),
-                      buildTextField("العنوان بالكامل", addressController),
-                      buildTextField("الرسالة الظاهرة على الفيشة", receiptMessageController),
-                      buildTextField("نبذة شاملة", descriptionController),
-                      buildTextField("Role Name", roleNameController),
+                      buildTextField(AppLocalizations.of(context)!.fullName, companyNameController),
+                      buildTextField(AppLocalizations.of(context)!.username, usernameController),
+                      buildTextField(AppLocalizations.of(context)!.email, emailController),
+                      buildTextField(AppLocalizations.of(context)!.phoneNumber, phoneController),
+                      buildTextField(AppLocalizations.of(context)!.commercialRegister, commercialRegisterController),
+                      buildTextField(AppLocalizations.of(context)!.password, passwordController),
+                      buildTextField(AppLocalizations.of(context)!.country, countryController),
+                      buildTextField(AppLocalizations.of(context)!.city, cityController),
+                      buildTextField(AppLocalizations.of(context)!.location, locationController),
+                      buildTextField(AppLocalizations.of(context)!.fullAddress, addressController),
+                      buildTextField(AppLocalizations.of(context)!.receiptMessage, receiptMessageController),
+                      buildTextField(AppLocalizations.of(context)!.summary, descriptionController),
+                      buildTextField(AppLocalizations.of(context)!.roleName, roleNameController),
                       SizedBox(height: 40),
 
                       Text(
@@ -176,13 +176,13 @@ class _CompanyScreenState extends State<CompanyScreen> {
                       buildTextFieldMaxlin(AppLocalizations.of(context)!.description, descriptionController),
 
                       SizedBox(height: 20),
-                      buildTextField("رابط الفيس بوك", facebookLinkController),
-                      buildTextField("رابط الإنستا", instagramLinkController),
-                      buildTextField("رابط سناب شات", snapchatLinkController),
-                      buildTextField("رابط تويتر", twitterLinkController),
-                      buildTextField("رابط اليوتيوب", youtubeLinkController),
-                      buildTextField("رابط اللينكد إن", linkedinLinkController),
-                      buildTextField("رابط الموقع الإلكتروني", websiteLinkController),
+                      buildTextField(AppLocalizations.of(context)!.facebookLink, facebookLinkController),
+                      buildTextField(AppLocalizations.of(context)!.instagramLink, instagramLinkController),
+                      buildTextField(AppLocalizations.of(context)!.snapchatLink, snapchatLinkController),
+                      buildTextField(AppLocalizations.of(context)!.twitterLink, twitterLinkController),
+                      buildTextField(AppLocalizations.of(context)!.youtubeLink, youtubeLinkController),
+                      buildTextField(AppLocalizations.of(context)!.linkedinLink, linkedinLinkController),
+                      buildTextField(AppLocalizations.of(context)!.websiteLink, websiteLinkController),
                       SizedBox(height: 20,),
                       ButtonId(onPressed: ()async{
                         await getImage(
@@ -209,7 +209,7 @@ class _CompanyScreenState extends State<CompanyScreen> {
                       SizedBox(height: 20),
                       Center(
                         child: Text(
-                          "شعار المنشأة",
+                          AppLocalizations.of(context)!.companyLogo,
                           style: TextStyle(
                               color: ColorManager.textColor,
                               fontSize: 18,
@@ -259,14 +259,14 @@ class _CompanyScreenState extends State<CompanyScreen> {
                                       textAlign: TextAlign.center,
                                       text: TextSpan(
                                         text:
-                                        "Drop Your Image\n"
-                                            "orSelect",
+                                            "${AppLocalizations.of(context)!.dropYourImage}\n"
+                                            "${AppLocalizations.of(context)!.orSelect}",
                                         style: TextStyle(
                                             color: Colors.grey,
                                             fontSize: 10),
                                         children: <TextSpan>[
                                           TextSpan(
-                                            text: "Click To Browser",
+                                            text: AppLocalizations.of(context)!.clickToBrowse,
                                             style: TextStyle(
                                                 color:
                                                 ColorManager.textColor,
@@ -362,7 +362,7 @@ class _CompanyScreenState extends State<CompanyScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
                     Text(
-                      "selectPhoto",
+                      AppLocalizations.of(context)!.selectPhoto,
                       style: TextStyle(
                           fontSize: 20, color: ColorManager.textColor),
                     ),
@@ -400,7 +400,7 @@ class _CompanyScreenState extends State<CompanyScreen> {
                               ),
                             ),
                             Text(
-                              "gallery",
+                              AppLocalizations.of(context)!.gallery,
                               style: TextStyle(
                                   fontSize: 18, color: ColorManager.textColor),
                             ),
@@ -435,7 +435,7 @@ class _CompanyScreenState extends State<CompanyScreen> {
                               ),
                             ),
                             Text(
-                              "camera",
+                              AppLocalizations.of(context)!.camera,
                               style: TextStyle(fontSize: 18),
                             ),
                           ],

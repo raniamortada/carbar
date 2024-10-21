@@ -58,7 +58,7 @@ class _GarageSettingsScreenState extends State<GarageSettingsScreen> {
       listener: (context, state){
         if(state is AddGarageSuccessState){
           Fluttertoast.showToast(
-              msg: "Add_Garage_Setting_Successful",
+              msg: AppLocalizations.of(context)!.addGarageSettingSuccessful,
               backgroundColor: Colors.green.shade400);
         }
       },

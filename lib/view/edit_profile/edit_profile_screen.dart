@@ -71,7 +71,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             buildTextField(AppLocalizations.of(context)!.fullName, companyNameController),
             buildTextField(AppLocalizations.of(context)!.location, companyNameController),
             buildTextField("00962 000000000", companyNameController),
-            buildTextField(AppLocalizations.of(context)!.email, companyNameController), // ترجمة البريد الإلكتروني
+            buildTextField(AppLocalizations.of(context)!.email, companyNameController),
 
             Spacer(),
             buildCustomButton(
